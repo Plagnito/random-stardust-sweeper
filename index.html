@@ -648,8 +648,6 @@ function draw(){
   roundRect(g, a.x, a.y, a.w, a.h, a.r); g.fill();
   // tiles pattern
   g.save();
-  g.clip(); // clip to previous rect? need path
-  // Instead create clip path
   g.beginPath(); roundRect(g, a.x, a.y, a.w, a.h, a.r); g.clip();
   g.strokeStyle='#132d5a'; g.lineWidth=1; g.globalAlpha=0.9;
   for(let y=a.y+14; y<a.y+a.h; y+=18){
