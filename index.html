@@ -26,53 +26,59 @@
   @media(max-width:700px){.brand p{display:none}.brand h1{font-size:15px}}
   .meta{flex:1;min-width:220px;max-width:420px}
   .meta .night{font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:.04em}
-  .meta .sub{font-size:11px;color:var(--muted);margin-top:2px}
-  .prog{height:8px;background:#0a1933;border:1px solid #1e3a68;border-radius:999px;overflow:hidden;margin-top:8px;position:relative}
-  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5d76e,#ffec9a 60%,#fff2b8);box-shadow:0 0 10px #f5d76eaa;transition:width .35s ease}
+  .meta .sub{font-size:11px;color:var(--muted);margin-top:2px;min-height:14px}
+  .prog{height:10px;background:#0a1933;border:1px solid #1e3a68;border-radius:999px;overflow:hidden;margin-top:8px;position:relative}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5d76e,#ffec9a 60%,#fff2b8);box-shadow:0 0 12px #f5d76eaa;transition:width .35s cubic-bezier(.22,.8,.3,1)}
   .prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#0a1628;font-weight:800;letter-spacing:.06em;text-shadow:0 1px 0 #fff6}
-  .actions{display:flex;gap:8px;align-items:center}
-  .btn{appearance:none;border:1px solid #2a4a7a;background:linear-gradient(180deg,#14305a,#0f2340);color:var(--text);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+  .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid #2a4a7a;background:linear-gradient(180deg,#14305a,#0f2340);color:var(--text);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;user-select:none}
   .btn:hover{transform:translateY(-1px);border-color:#3a5f9a;box-shadow:0 6px 16px #0005}
   .btn:active{transform:translateY(0)}
   .btn.primary{background:linear-gradient(180deg,#f5d76e,#e8be3a);color:#1a1400;border-color:#f5d76e;box-shadow:0 6px 18px #f5d76e55}
+  .btn.primary:hover{filter:brightness(1.06)}
   .btn.ghost{background:transparent}
   .btn.small{padding:6px 10px;font-size:12px}
+  .btn:focus-visible{outline:2px solid #ffec9a;outline-offset:2px}
   #wrap{max-width:980px;margin:0 auto;padding:0 12px 18px}
   #board{background:linear-gradient(180deg,#0d1d3a 0%,#0a1628 100%);border:1px solid #1e3a68;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #0007;position:relative}
   #canvasWrap{position:relative;aspect-ratio: 900/600;max-height: min(62vh, 640px);background:#060d1c}
   canvas{width:100%;height:100%;display:block;touch-action:none;cursor:none}
   @media(max-width:640px){canvas{cursor:auto} #canvasWrap{aspect-ratio: 4/3}}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
   #overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;pointer-events:none}
-  .card{pointer-events:auto;background:linear-gradient(180deg,#0f2340f2,#0a1628f2);border:1px solid #24457a;border-radius:18px;padding:18px 16px;max-width:520px;width:100%;box-shadow:0 20px 50px #0008;backdrop-filter: blur(10px);text-align:center}
+  .card{pointer-events:auto;background:linear-gradient(180deg,#0f2340f2,#0a1628f2);border:1px solid #24457a;border-radius:18px;padding:18px 16px;max-width:540px;width:100%;box-shadow:0 20px 50px #0008;backdrop-filter: blur(10px);text-align:center;animation:pop .36s cubic-bezier(.22,.8,.3,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:none}}
   .card h2{margin:4px 0 6px;font-size:22px}
-  .card p{margin:0;color:#c8d7f5;line-height:1.5;font-size:14px}
+  .card p{margin:0;color:#c8d7f5;line-height:1.55;font-size:14px}
   .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
   .hint{font-size:11px;color:var(--muted);margin-top:10px}
   .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:#11264a;border:1px solid #2a4a7a;color:#b8cbf0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   #hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-size:12px}
-  #hud .chip{pointer-events:auto;background:#0a1628cc;border:1px solid #1e3a68;border-radius:999px;padding:6px 10px;display:flex;align-items:center;gap:8px;backdrop-filter: blur(6px)}
+  #hud .chip{pointer-events:auto;background:#0a1628cc;border:1px solid #1e3a68;border-radius:999px;padding:6px 10px;display:flex;align-items:center;gap:8px;backdrop-filter: blur(6px);box-shadow:0 6px 16px #0005}
   #hud .chip b{color:var(--gold2)}
-  #herbier{position:fixed;inset:0;background:#060d1ecc;backdrop-filter: blur(6px);display:none;place-items:center;padding:16px;z-index:20}
+  #herbier{position:fixed;inset:0;background:#060d1ecc;backdrop-filter: blur(8px);display:none;place-items:center;padding:16px;z-index:20}
   #herbier.open{display:grid}
-  .sheet{background:linear-gradient(180deg,#0f2340,#0a1628);border:1px solid #24457a;border-radius:18px;max-width:760px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 24px 60px #0009}
+  .sheet{background:linear-gradient(180deg,#0f2340,#0a1628);border:1px solid #24457a;border-radius:18px;max-width:760px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 24px 60px #0009;animation:pop .28s ease}
   .sheet header{margin:0;padding:14px 16px;border-radius:0;border:none;border-bottom:1px solid #1e3a68;background:transparent;box-shadow:none}
   .sheet header h3{margin:0;font-size:16px}
   .grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:14px}
-  .tile{background:#0d1d3a;border:1px solid #1e3a68;border-radius:14px;padding:10px;text-align:left;opacity:.55;transition:.2s}
+  .tile{background:#0d1d3a;border:1px solid #1e3a68;border-radius:14px;padding:10px;text-align:left;opacity:.55;transition:.2s;position:relative}
   .tile.unlocked{opacity:1;border-color:#3a5f9a;box-shadow:0 6px 18px #0005;background:linear-gradient(180deg,#132a4a,#0f2340)}
+  .tile:hover{transform:translateY(-2px);border-color:#3a5f9a}
   .tile .thumb{height:86px;border-radius:10px;background:radial-gradient(600px 200px at 50% 0%,#1a2a5a,#0a1628);border:1px solid #1e3a68;display:grid;place-items:center;overflow:hidden;position:relative}
   .tile h4{margin:8px 0 2px;font-size:13px}
   .tile p{margin:0;color:var(--muted);font-size:11px;line-height:1.4}
   .tile .tag{font-size:10px;color:var(--gold2);font-weight:800;letter-spacing:.06em}
   footer{max-width:980px;margin:10px auto 18px;padding:0 12px;color:var(--muted);font-size:11px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
   footer kbd{border:1px solid #2a4a7a;background:#0d1d3a;border-bottom-width:2px;padding:1px 5px;border-radius:6px;font-size:11px;color:#c8d7f5}
-  .windLine{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent, #fff6, transparent);opacity:0;pointer-events:none}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(12px);background:#0f2340;border:1px solid #24457a;color:#c8d7f5;padding:8px 12px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.28s;z-index:50;box-shadow:0 12px 24px #0007}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <div class="emoji">✨</div>
+    <div class="emoji" aria-hidden="true">✨</div>
     <div>
       <h1>Le Balayeur d'Étoiles</h1>
       <p>Toits endormis — poussière lumineuse</p>
@@ -81,32 +87,33 @@
   <div class="meta">
     <div class="night" id="nightTitle">Nuit 1 — Le Cerf-Volant</div>
     <div class="sub" id="nightSub">Balaie la poussière vers le tracé pointillé</div>
-    <div class="prog" aria-label="progression"><i id="progBar"></i><span id="progText">0%</span></div>
+    <div class="prog" aria-label="progression constellation" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i><span id="progText">0%</span></div>
   </div>
   <div class="actions">
-    <button class="btn small" id="btnHerbier" aria-label="Ouvrir l'herbier">Herbier <span id="herbierCount" style="opacity:.7">(0/7)</span></button>
-    <button class="btn small ghost" id="btnMute" aria-label="Couper le son">🔊</button>
-    <button class="btn small ghost" id="btnReset" aria-label="Recommencer la nuit">↺</button>
+    <button class="btn small" id="btnHerbier" aria-label="Ouvrir l'herbier (H)">Herbier <span id="herbierCount" style="opacity:.7">(0/7)</span></button>
+    <button class="btn small ghost" id="btnHelp" aria-label="Aide">?</button>
+    <button class="btn small ghost" id="btnMute" aria-label="Couper le son (M)">🔊</button>
+    <button class="btn small ghost" id="btnReset" aria-label="Recommencer la nuit (R)">↺</button>
   </div>
 </header>
 
 <div id="wrap">
   <div id="board">
     <div id="canvasWrap">
-      <canvas id="c" width="900" height="600" aria-label="Toit à balayer"></canvas>
-      <div id="hud">
+      <canvas id="c" width="900" height="600" aria-label="Toit à balayer — déplacez le balai avec la souris, le doigt ou les flèches"></canvas>
+      <div id="hud" aria-hidden="true">
         <div class="chip">Score <b id="scoreEl">0</b> <span style="opacity:.6">étoiles</span></div>
         <div class="chip" id="windChip" style="opacity:0;transition:.3s">💨 rafale</div>
         <div class="chip"><span id="dustEl">0</span> poussières · <span id="fillEl">0/0</span></div>
       </div>
-      <div id="overlay"></div>
+      <div id="overlay" aria-live="polite"></div>
     </div>
   </div>
 </div>
 
 <footer>
   <div>
-    <kbd>Souris / doigt</kbd> balayer &nbsp; <kbd>WASD / Flèches</kbd> déplacer &nbsp; <kbd>Espace</kbd> souffle &nbsp; <kbd>R</kbd> recommencer &nbsp; <kbd>M</kbd> son
+    <kbd>Souris / doigt</kbd> balayer &nbsp; <kbd>WASD / Flèches</kbd> déplacer &nbsp; <kbd>Espace</kbd> souffle &nbsp; <kbd>H</kbd> herbier &nbsp; <kbd>R</kbd> recommencer &nbsp; <kbd>M</kbd> son &nbsp; <kbd>1-7</kbd> nuit
   </div>
   <div style="opacity:.7">Sauvegarde auto · <span id="saveInfo">mémoire locale</span> · <span id="capInfo"></span></div>
 </footer>
@@ -116,67 +123,102 @@
     <header>
       <div>
         <h3>Herbier céleste — constellations révélées</h3>
-        <div style="color:var(--muted);font-size:12px">Chaque tracé garde la poussière que tu as patiemment ramenée.</div>
+        <div style="color:var(--muted);font-size:12px">Chaque tracé garde la poussière que tu as patiemment ramenée. Clique une nuit endormie pour y retourner.</div>
       </div>
-      <button class="btn small" id="btnCloseHerbier">Fermer</button>
+      <button class="btn small" id="btnCloseHerbier" aria-label="Fermer">Fermer</button>
     </header>
     <div class="grid" id="herbierGrid"></div>
-    <div style="padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap">
+    <div style="padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="btn small ghost" id="btnExportSave">Copier sauvegarde</button>
       <button class="btn small ghost" id="btnClearSave">Effacer progression</button>
-      <span id="lbInfo" style="font-size:11px;color:var(--muted);align-self:center"></span>
+      <span id="lbInfo" style="font-size:11px;color:var(--muted)"></span>
+      <span style="margin-left:auto;font-size:11px;color:var(--muted)">Astuce : <kbd>Échap</kbd> pour fermer</span>
     </div>
   </div>
 </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
 'use strict';
 const $ = s => document.getElementById(s);
 const c = $('c'), g = c.getContext('2d');
-const overlay = $('overlay');
+const overlay = $('overlay'), toastEl=$('toast');
 const progBar = $('progBar'), progText=$('progText'), nightTitle=$('nightTitle'), nightSub=$('nightSub');
 const scoreEl=$('scoreEl'), dustEl=$('dustEl'), fillEl=$('fillEl'), windChip=$('windChip');
 const saveInfo=$('saveInfo'), capInfo=$('capInfo'), herbierCount=$('herbierCount');
 
-// --- Capacités Atlas v2 -------------------------------------------------
+// --- Toast --------------------------------------------------------------
+let toastT=null;
+function toast(msg, ms=2400){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=> toastEl.classList.remove('show'), ms);
+}
+
+// --- Capacités Atlas v2 : robuste à l'injection tardive -----------------
 let atlas = null, caps = { progression:false, identite:false, classement:false, memoire:true };
-try{ if(window.atlasJeu){ atlas = window.atlasJeu; caps = atlas.capacites || caps; } }catch{}
-const hasProgression = !!caps.progression;
-const hasClassement = !!caps.classement;
-const hasIdentite = !!caps.identite;
-capInfo.textContent = hasProgression ? 'progression · compte' : 'mémoire locale';
-if(hasClassement) capInfo.textContent += ' · classement';
-if(hasIdentite && atlas && atlas.identite) capInfo.textContent += ' · ' + atlas.identite.pseudo;
+function readAtlas(){
+  try{
+    if(window.atlasJeu){
+      atlas = window.atlasJeu;
+      caps = atlas.capacites || caps;
+      return true;
+    }
+  }catch{}
+  return false;
+}
+readAtlas();
+let atlasTries=0;
+const atlasTimer=setInterval(()=>{
+  if(readAtlas()){ refreshCapUI(); clearInterval(atlasTimer); }
+  else if(++atlasTries>20) clearInterval(atlasTimer);
+}, 120);
+window.addEventListener('message', e=>{
+  // pont envoie parfois {type:'atlasJeu:ready'} ou similaire — on tente de relire
+  if(e && e.data && (e.data.type==='atlasJeu:ready' || e.data.atlasJeu)) readAtlas(), refreshCapUI();
+});
+function refreshCapUI(){
+  const hPro = !!caps.progression, hCl = !!caps.classement, hId = !!caps.identite;
+  capInfo.textContent = hPro ? 'progression · compte' : 'mémoire locale';
+  if(hCl) capInfo.textContent += ' · classement';
+  if(hId && atlas && atlas.identite && atlas.identite.pseudo) capInfo.textContent += ' · ' + atlas.identite.pseudo;
+  if(hPro) saveInfo.textContent='progression · compte Atlas';
+  $('lbInfo').textContent = hCl ? 'Classement actif — ton score est envoyé à chaque ciel révélé.' : 'Classement non demandé — jeu en mémoire locale.';
+}
+refreshCapUI();
 
 // --- Save ---------------------------------------------------------------
 const LS_KEY='stardust-sweeper-save-v2';
-function defaultSave(){ return { nuit:1, unlocked:[], totalDust:0, bestScore:0, seenIntro:false }; }
+function defaultSave(){ return { nuit:1, unlocked:[], totalDust:0, bestScore:0, seenIntro:false, seenHelp:false }; }
 function loadSave(){
   try{
     if(atlas && typeof atlas.charger==='function'){
       const d = atlas.charger();
       if(d && typeof d==='object' && Object.keys(d).length) return { ...defaultSave(), ...d };
     }
-  }catch{}
+  }catch(e){}
   try{ const raw=localStorage.getItem(LS_KEY); if(raw) return { ...defaultSave(), ...JSON.parse(raw) }; }catch{}
-  // fallback old key
   try{ const old=localStorage.getItem('stardust-sweeper-save'); if(old) return { ...defaultSave(), ...JSON.parse(old) }; }catch{}
   return defaultSave();
 }
 function saveSave(s){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch{}
-  try{
-    // coquille sème localStorage mais on propose aussi sauver() explicite
-    if(atlas && typeof atlas.sauver==='function') atlas.sauver(s);
-    else if(atlas && s) { /* localStorage déjà semé sera renvoyé par la coquille */ }
-  }catch{}
-  if(hasProgression) saveInfo.textContent='progression · compte';
+  try{ if(atlas && typeof atlas.sauver==='function') atlas.sauver(s); }catch{}
+  if(caps.progression) saveInfo.textContent='progression · compte';
 }
 let SAVE = loadSave();
+if(readAtlas()){
+  // si atlas a une sauvegarde plus récente (ex: compte connecté après load local), merger : atlas gagne
+  try{
+    const d=atlas.charger();
+    if(d && d.unlocked && d.unlocked.length > SAVE.unlocked.length) SAVE={...SAVE, ...d};
+  }catch{}
+}
 
-// --- Audio (WebAudio tiny) ---------------------------------------------
+// --- Audio --------------------------------------------------------------
 let AC=null, muted=false;
+try{ const v=localStorage.getItem('stardust-mute'); if(v==='1') muted=true; }catch{}
 function ensureAC(){ if(AC) return; try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch{} }
 function tone(freq, dur=0.18, type='sine', gain=0.12, when=0){
   if(muted||!AC) return;
@@ -190,60 +232,31 @@ function tone(freq, dur=0.18, type='sine', gain=0.12, when=0){
   o.start(t); o.stop(t+dur+0.02);
 }
 function sfxLock(i){ ensureAC(); const base= 320+ i*38; tone(base,0.16,'sine',0.14); tone(base*1.5,0.16,'triangle',0.06,0.04); }
-function sfxWind(){ ensureAC(); if(!AC||muted) return; const b=AC.createBuffer(1, AC.sampleRate*0.6, AC.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,0.7)*0.35; const s=AC.createBufferSource(); s.buffer=b; const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=900; const gg=AC.createGain(); gg.gain.value=0.18; s.connect(f).connect(gg).connect(AC.destination); s.start(); }
-function sfxWin(){ ensureAC(); [0,2,4,7,9,12].forEach((st,j)=> tone(260*Math.pow(2,st/12),0.42,'sine',0.12, j*0.12)); }
+function sfxWind(){
+  ensureAC(); if(!AC||muted) return;
+  const b=AC.createBuffer(1, AC.sampleRate*0.6, AC.sampleRate);
+  const d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,0.7)*0.35;
+  const s=AC.createBufferSource(); s.buffer=b;
+  const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=900;
+  const gg=AC.createGain(); gg.gain.value=0.18; s.connect(f).connect(gg).connect(AC.destination); s.start();
+}
+function sfxWin(){ ensureAC(); [0,2,4,7,9,12].forEach((st,j)=> tone(260*Math.pow(2,st/12),0.44,'sine',0.13, j*0.11)); }
 function sfxSnap(){ ensureAC(); tone(880,0.09,'triangle',0.10); }
+function sfxTick(){ ensureAC(); tone(600,0.06,'triangle',0.05); }
+if(muted) $('btnMute').textContent='🔇';
 
 // --- Constellations -----------------------------------------------------
-// points normalized 0..1 inside play area (0,0) = top-left of roof
 const NIGHTS = [
-  {
-    id:'cerf-volant', name:'Le Cerf-Volant', subtitle:'Un losange obstiné qui tire sur sa ficelle',
-    lore:'On le voit les soirs sans vent. Il ne vole pas : il attend qu’on le pousse.',
-    pts:[[0.5,0.22],[0.72,0.46],[0.5,0.70],[0.28,0.46]], edges:[[0,1],[1,2],[2,3],[3,0],[0,2]],
-    obstacles:[{x:0.18,y:0.62,r:0.07},{x:0.80,y:0.28,r:0.06}]
-  },
-  {
-    id:'theiere', name:'La Théière', subtitle:'Elle verse une lumière qui ne s’arrête jamais',
-    lore:'Les toits la confondent avec une cheminée. Elle s’en amuse.',
-    pts:[[0.32,0.36],[0.44,0.30],[0.58,0.30],[0.68,0.38],[0.66,0.58],[0.38,0.58],[0.30,0.44]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,5]],
-    obstacles:[{x:0.75,y:0.62,r:0.07},{x:0.20,y:0.70,r:0.05}]
-  },
-  {
-    id:'renard', name:'Le Renard', subtitle:'Il dort enroulé autour d’une antenne',
-    lore:'Il ne chasse rien. Il garde la chaleur des tuiles.',
-    pts:[[0.28,0.52],[0.38,0.32],[0.52,0.28],[0.66,0.34],[0.74,0.52],[0.62,0.68],[0.42,0.70]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[2,5],[1,4]],
-    obstacles:[{x:0.48,y:0.50,r:0.06},{x:0.84,y:0.46,r:0.05}]
-  },
-  {
-    id:'pont', name:'Le Pont Suspendu', subtitle:'Un trait entre deux cheminées',
-    lore:'Personne ne le traverse. Il tient les nuages ensemble.',
-    pts:[[0.22,0.60],[0.34,0.42],[0.50,0.32],[0.66,0.42],[0.78,0.60],[0.50,0.72]], edges:[[0,1],[1,2],[2,3],[3,4],[0,5],[4,5],[2,5]],
-    obstacles:[{x:0.22,y:0.36,r:0.08},{x:0.78,y:0.36,r:0.08},{x:0.50,y:0.74,r:0.04}]
-  },
-  {
-    id:'baleine', name:'La Baleine des Toits', subtitle:'Elle souffle des étincelles',
-    lore:'Elle passe une fois par hiver. Les gouttières en gardent le sel.',
-    pts:[[0.24,0.52],[0.36,0.34],[0.54,0.28],[0.70,0.34],[0.78,0.48],[0.70,0.64],[0.52,0.70],[0.34,0.62],[0.30,0.48]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[2,6]],
-    obstacles:[{x:0.18,y:0.44,r:0.06},{x:0.82,y:0.60,r:0.07}]
-  },
-  {
-    id:'phare', name:'Le Phare Intérieur', subtitle:'Une verticale qui cherche la mer',
-    lore:'Il n’éclaire rien dehors. Il apprend aux chambres à ne pas avoir peur.',
-    pts:[[0.50,0.22],[0.50,0.38],[0.58,0.48],[0.56,0.66],[0.44,0.66],[0.42,0.48]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,1],[1,4]],
-    obstacles:[{x:0.30,y:0.58,r:0.07},{x:0.70,y:0.58,r:0.07}]
-  },
-  {
-    id:'couronne', name:'La Couronne d’Hiver', subtitle:'Huit pierres pour tenir le froid',
-    lore:'La dernière nuit. Quand elle s’allume, les toits cessent de grincer.',
-    pts:[[0.50,0.24],[0.64,0.30],[0.72,0.44],[0.68,0.60],[0.54,0.70],[0.36,0.66],[0.26,0.52],[0.32,0.34]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[1,5],[2,6]],
-    obstacles:[{x:0.50,y:0.48,r:0.05},{x:0.18,y:0.72,r:0.05},{x:0.82,y:0.30,r:0.05}]
-  },
+  { id:'cerf-volant', name:'Le Cerf-Volant', subtitle:'Un losange obstiné qui tire sur sa ficelle', lore:'On le voit les soirs sans vent. Il ne vole pas : il attend qu’on le pousse.', pts:[[0.5,0.22],[0.72,0.46],[0.5,0.70],[0.28,0.46]], edges:[[0,1],[1,2],[2,3],[3,0],[0,2]], obstacles:[{x:0.18,y:0.62,r:0.07},{x:0.80,y:0.28,r:0.06}] },
+  { id:'theiere', name:'La Théière', subtitle:'Elle verse une lumière qui ne s’arrête jamais', lore:'Les toits la confondent avec une cheminée. Elle s’en amuse.', pts:[[0.32,0.36],[0.44,0.30],[0.58,0.30],[0.68,0.38],[0.66,0.58],[0.38,0.58],[0.30,0.44]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,5]], obstacles:[{x:0.75,y:0.62,r:0.07},{x:0.20,y:0.70,r:0.05}] },
+  { id:'renard', name:'Le Renard', subtitle:'Il dort enroulé autour d’une antenne', lore:'Il ne chasse rien. Il garde la chaleur des tuiles.', pts:[[0.28,0.52],[0.38,0.32],[0.52,0.28],[0.66,0.34],[0.74,0.52],[0.62,0.68],[0.42,0.70]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[2,5],[1,4]], obstacles:[{x:0.48,y:0.50,r:0.06},{x:0.84,y:0.46,r:0.05}] },
+  { id:'pont', name:'Le Pont Suspendu', subtitle:'Un trait entre deux cheminées', lore:'Personne ne le traverse. Il tient les nuages ensemble.', pts:[[0.22,0.60],[0.34,0.42],[0.50,0.32],[0.66,0.42],[0.78,0.60],[0.50,0.72]], edges:[[0,1],[1,2],[2,3],[3,4],[0,5],[4,5],[2,5]], obstacles:[{x:0.22,y:0.36,r:0.08},{x:0.78,y:0.36,r:0.08},{x:0.50,y:0.74,r:0.04}] },
+  { id:'baleine', name:'La Baleine des Toits', subtitle:'Elle souffle des étincelles', lore:'Elle passe une fois par hiver. Les gouttières en gardent le sel.', pts:[[0.24,0.52],[0.36,0.34],[0.54,0.28],[0.70,0.34],[0.78,0.48],[0.70,0.64],[0.52,0.70],[0.34,0.62],[0.30,0.48]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[2,6]], obstacles:[{x:0.18,y:0.44,r:0.06},{x:0.82,y:0.60,r:0.07}] },
+  { id:'phare', name:'Le Phare Intérieur', subtitle:'Une verticale qui cherche la mer', lore:'Il n’éclaire rien dehors. Il apprend aux chambres à ne pas avoir peur.', pts:[[0.50,0.22],[0.50,0.38],[0.58,0.48],[0.56,0.66],[0.44,0.66],[0.42,0.48]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,1],[1,4]], obstacles:[{x:0.30,y:0.58,r:0.07},{x:0.70,y:0.58,r:0.07}] },
+  { id:'couronne', name:'La Couronne d’Hiver', subtitle:'Huit pierres pour tenir le froid', lore:'La dernière nuit. Quand elle s’allume, les toits cessent de grincer.', pts:[[0.50,0.24],[0.64,0.30],[0.72,0.44],[0.68,0.60],[0.54,0.70],[0.36,0.66],[0.26,0.52],[0.32,0.34]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[1,5],[2,6]], obstacles:[{x:0.50,y:0.48,r:0.05},{x:0.18,y:0.72,r:0.05},{x:0.82,y:0.30,r:0.05}] },
 ];
-
-// --- Geometry helpers ---------------------------------------------------
 function lerp(a,b,t){ return a+(b-a)*t; }
-function dist(ax,ay,bx,by){ return Math.hypot(ax-bx,ay-by); }
 function segTargets(pts, edges, step=0.038){
   const out=[];
   for(const [a,b] of edges){
@@ -252,76 +265,51 @@ function segTargets(pts, edges, step=0.038){
     const n=Math.max(1, Math.round(d/step));
     for(let i=0;i<=n;i++){
       const t=i/n;
-      // jitter léger pour éviter grille trop régulière
       const jx=(Math.random()-0.5)*0.005, jy=(Math.random()-0.5)*0.005;
       out.push({ x: lerp(p[0],q[0],t)+jx, y: lerp(p[1],q[1],t)+jy });
     }
   }
-  // dédupliquer proches
   const uniq=[];
-  for(const p of out){
-    if(!uniq.some(q=> Math.hypot(p.x-q.x,p.y-q.y)<0.018)) uniq.push(p);
-  }
+  for(const p of out){ if(!uniq.some(q=> Math.hypot(p.x-q.x,p.y-q.y)<0.018)) uniq.push(p); }
   return uniq;
 }
 
 // --- Play area ----------------------------------------------------------
 let W=900,H=600, DPR=Math.min(2, window.devicePixelRatio||1);
-function area(){ // roof rect in canvas coords
-  return { x: 44, y: 132, w: W-88, h: 420, r:18 };
-}
-function normToCanvas(nx,ny){
-  const a=area();
-  return { x: a.x + nx*a.w, y: a.y + ny*a.h };
-}
-function canvasToNorm(cx,cy){
-  const a=area();
-  return { x: (cx-a.x)/a.w, y: (cy-a.y)/a.h };
-}
+function area(){ return { x: 44, y: 132, w: W-88, h: 420, r:18 }; }
+function normToCanvas(nx,ny){ const a=area(); return { x: a.x + nx*a.w, y: a.y + ny*a.h }; }
 
 // --- State --------------------------------------------------------------
 let level = Math.min(7, Math.max(1, SAVE.nuit||1));
-let particles=[], targets=[], obstacles=[], wind={x:0,y:0, t:0, next: 6+Math.random()*5, dur:0}, broom={x:W/2,y:H/2, vx:0,vy:0, px:W/2,py:H/2, active:false, keyVX:0,keyVY:0}, score=SAVE.bestScore||0, dustCollected=0, finished=false, rafId=null, lastT=0, pointerDown=false, keyState={};
+let particles=[], targets=[], obstacles=[], bursts=[], shootingStars=[];
+let wind={x:0,y:0, t:0, next: 6+Math.random()*5, dur:0};
+let broom={x:W/2,y:H/2, vx:0,vy:0, px:W/2,py:H/2, active:false};
+let score=SAVE.bestScore||0, finished=false, rafId=null, lastT=0, pointerDown=false, keyState={}, paused=false;
 
 function buildLevel(n){
   const def=NIGHTS[n-1];
-  // targets
   const rawTargets = segTargets(def.pts, def.edges);
-  targets = rawTargets.map(p=>{
-    const c=normToCanvas(p.x,p.y);
-    return { x:c.x, y:c.y, nx:p.x, ny:p.y, filled:false, locked:false, glow:0 };
-  });
-  // obstacles
-  obstacles = def.obstacles.map(o=>{
-    const c=normToCanvas(o.x,o.y);
-    return { x:c.x, y:c.y, r: Math.min(area().w,area().h)*o.r*1.15 };
-  });
-  // particles : random scatter inside area, avoid obstacles
+  targets = rawTargets.map(p=>{ const cc=normToCanvas(p.x,p.y); return { x:cc.x, y:cc.y, nx:p.x, ny:p.y, filled:false, glow:0 }; });
+  obstacles = def.obstacles.map(o=>{ const cc=normToCanvas(o.x,o.y); return { x:cc.x, y:cc.y, r: Math.min(area().w,area().h)*o.r*1.15 }; });
   particles=[];
   const a=area();
   const need = Math.min(92, Math.max(56, targets.length + 28));
   let tries=0;
-  while(particles.length<need && tries<3000){
+  while(particles.length<need && tries<4000){
     tries++;
     const x= a.x + 18 + Math.random()*(a.w-36);
     const y= a.y + 18 + Math.random()*(a.h-36);
     if(obstacles.some(ob=> Math.hypot(x-ob.x,y-ob.y) < ob.r+14)) continue;
-    // avoid spawning directly on target (trop facile)
     if(targets.some(t=> Math.hypot(x-t.x,y-t.y)<14)) continue;
-    // avoid spawning too close between particles
-    // if(particles.some(p=> Math.hypot(p.x-x,p.y-y)<10)) continue;
     particles.push({ x,y, vx:(Math.random()-0.5)*0.6, vy:(Math.random()-0.5)*0.6, r: 3+Math.random()*2.8, a: 0.85+Math.random()*0.15, phase: Math.random()*Math.PI*2, locked:false, tx:0, ty:0 });
   }
-  // ensure broom center
-  broom.x= a.x + a.w*0.5; broom.y= a.y + a.h*0.72;
-  broom.px=broom.x; broom.py=broom.y; broom.vx=0; broom.vy=0;
+  bursts=[]; shootingStars=[];
+  broom.x= a.x + a.w*0.5; broom.y= a.y + a.h*0.72; broom.px=broom.x; broom.py=broom.y; broom.vx=0; broom.vy=0;
   wind={x:0,y:0,t:0,next: 5+Math.random()*6,dur:0};
-  dustEl.textContent = '0';
-  fillEl.textContent = `0/${targets.length}`;
-  updateHeader();
-  finished=false;
-  hideOverlay();
+  dustEl.textContent='0'; fillEl.textContent=`0/${targets.length}`;
+  updateHeader(); finished=false; paused=false; hideOverlay();
   if(!SAVE.seenIntro && n===1) showIntro();
+  else if(!SAVE.seenHelp && n===1 && SAVE.seenIntro) { /* help available via ? */ }
 }
 function updateHeader(){
   const def=NIGHTS[level-1];
@@ -329,12 +317,14 @@ function updateHeader(){
   nightSub.textContent = def.subtitle;
   herbierCount.textContent = `(${SAVE.unlocked.length}/7)`;
   scoreEl.textContent = String(score);
+  progBar.parentElement.setAttribute('aria-valuenow', String(Math.round((targets.filter(t=>t.filled).length/targets.length||0)*100)));
 }
 
 // --- Input --------------------------------------------------------------
+function isTouchDevice(){ return matchMedia('(pointer: coarse)').matches; }
 function canvasPos(e){
   const rect=c.getBoundingClientRect();
-  const sx = c.width / rect.width; // backing store
+  const sx = c.width / rect.width;
   const sy = c.height / rect.height;
   const clientX = e.touches ? e.touches[0].clientX : e.clientX;
   const clientY = e.touches ? e.touches[0].clientY : e.clientY;
@@ -351,18 +341,15 @@ function onPointerDown(e){
 function onPointerMove(e){
   if(!pointerDown) return;
   e.preventDefault();
-  const p=canvasPos(e);
-  // clamp to area with margin
-  const a=area();
+  const p=canvasPos(e); const a=area();
   broom.x = Math.max(a.x+12, Math.min(a.x+a.w-12, p.x));
   broom.y = Math.max(a.y+12, Math.min(a.y+a.h-12, p.y));
 }
-function onPointerUp(e){ pointerDown=false; broom.active=false; }
+function onPointerUp(){ pointerDown=false; broom.active=false; }
 c.addEventListener('mousedown', onPointerDown);
 c.addEventListener('mousemove', (e)=>{
-  if(!pointerDown) {
+  if(!pointerDown){
     const p=canvasPos(e); const a=area();
-    // broom follows hover lightly
     const nx=Math.max(a.x+12, Math.min(a.x+a.w-12, p.x));
     const ny=Math.max(a.y+12, Math.min(a.y+a.h-12, p.y));
     broom.x += (nx - broom.x)*0.18; broom.y += (ny - broom.y)*0.18;
@@ -379,14 +366,15 @@ c.addEventListener('touchcancel', onPointerUp);
 window.addEventListener('keydown', e=>{
   const k=e.key.toLowerCase();
   keyState[k]=true;
-  if(k==='r'){ resetNight(); }
+  if(k==='r'){ e.preventDefault(); resetNight(); }
   if(k==='m'){ toggleMute(); }
+  if(k==='h'){ toggleHerbier(); }
+  if(k==='?' || (k==='/' && e.shiftKey)){ showHelp(); }
   if(k===' '){ e.preventDefault(); doBlow(); }
-  // map arros
-  if(k==='arrowup'||k==='w'||k==='z') { broom.active=true; }
-  if(k==='arrowdown'||k==='s') { broom.active=true; }
+  if(k>='1' && k<='7'){ const n=parseInt(k,10); level=n; buildLevel(n); toast(`Nuit ${n} — ${NIGHTS[n-1].name}`); }
+  if(k==='escape' && $('herbier').classList.contains('open')) closeHerbier();
 });
-window.addEventListener('keyup', e=>{ keyState[e.key.toLowerCase()]=false; if(!Object.values(keyState).some(v=>v)) { /*keep broom active if mouse down else false*/ if(!pointerDown) broom.active=false; } });
+window.addEventListener('keyup', e=>{ keyState[e.key.toLowerCase()]=false; if(!Object.values(keyState).some(v=>v)) { if(!pointerDown) broom.active=false; } });
 function handleKeys(dt){
   const speed= 220 * dt;
   let vx=0, vy=0;
@@ -396,42 +384,38 @@ function handleKeys(dt){
   if(keyState['arrowright']||keyState['d']) vx+=1;
   if(vx||vy){
     const len=Math.hypot(vx,vy)||1; vx/=len; vy/=len;
-    broom.keyVX=vx; broom.keyVY=vy;
     const a=area();
     broom.x = Math.max(a.x+12, Math.min(a.x+a.w-12, broom.x + vx*speed));
     broom.y = Math.max(a.y+12, Math.min(a.y+a.h-12, broom.y + vy*speed));
     broom.active=true;
-  } else { broom.keyVX*=0.92; broom.keyVY*=0.92; }
+  }
 }
 function doBlow(){
   ensureAC(); sfxWind();
-  const a=area();
-  // souffle depuis broom vers haut
   const impulse = 3.2;
   for(const p of particles){
     if(p.locked) continue;
     const dx=p.x - broom.x, dy=p.y - broom.y;
     const d=Math.hypot(dx,dy);
-    if(d< 160){
-      const f=(1 - d/160)*impulse;
+    if(d< 170){
+      const f=(1 - d/170)*impulse;
       p.vx += (dx/(d||1))*f + (Math.random()-0.5)*0.8;
       p.vy += (dy/(d||1))*f - 1.2*Math.random();
     }
   }
-  // petit vent local
   wind.x += (Math.random()-0.5)*0.14;
   wind.y += -0.08 + (Math.random()-0.5)*0.06;
-  wind.dur=1.2;
+  wind.dur=1.25;
+  // tiny burst at broom
+  for(let i=0;i<10;i++) bursts.push({x:broom.x,y:broom.y, vx:(Math.random()-0.5)*6, vy:(Math.random()-0.5)*6 -1, life:1, r:1.5+Math.random()*1.8});
 }
 
 // --- Update -------------------------------------------------------------
 function update(dt){
-  // broom velocity
-  broom.vx = broom.x - broom.px;
-  broom.vy = broom.y - broom.py;
+  if(paused) return;
+  broom.vx = broom.x - broom.px; broom.vy = broom.y - broom.py;
   broom.px=broom.x; broom.py=broom.y;
   handleKeys(dt);
-  // wind timer
   wind.t += dt;
   if(wind.dur>0){
     wind.dur-=dt;
@@ -441,436 +425,282 @@ function update(dt){
   if(wind.t > wind.next && wind.dur<=0){
     wind.t=0; wind.next= 7+Math.random()*7;
     wind.dur = 1.6 + Math.random()*1.1;
-    const ang = (Math.random()<0.6 ? -0.15 : 0.15) + (Math.random()-0.5)*0.6; // mostly horizontal
+    const ang = (Math.random()<0.6 ? -0.14 : 0.14) + (Math.random()-0.5)*0.55;
     const sp = 0.06 + Math.random()*0.07;
-    wind.x = Math.cos(ang)*sp;
-    wind.y = Math.sin(ang)*sp*0.6;
-    sfxWind();
-    windChip.style.opacity='1';
-    windChip.textContent = wind.x>0 ? '💨 rafale →' : '💨 ← rafale';
+    wind.x = Math.cos(ang)*sp; wind.y = Math.sin(ang)*sp*0.6;
+    sfxWind(); windChip.style.opacity='1'; windChip.textContent = wind.x>0 ? '💨 rafale →' : '💨 ← rafale';
+    if(Math.random()<0.35) spawnShootingStar();
   }
-  // particles
+  // shooting stars update
+  for(let i=shootingStars.length-1;i>=0;i--){
+    const s=shootingStars[i]; s.x+= s.vx; s.y+= s.vy; s.life-=dt*1.8; if(s.life<=0) shootingStars.splice(i,1);
+  }
+  // bursts
+  for(let i=bursts.length-1;i>=0;i--){
+    const b=bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=0.14; b.life-=dt*3.2; if(b.life<=0) bursts.splice(i,1);
+  }
   const a=area();
   const broomR = 34 + (pointerDown? 6:0);
-  let filledNow=0;
-  for(const t of targets){ if(t.filled) filledNow++; t.glow = Math.max(0, t.glow - dt*2.6); }
-  // update particles physics
-  for(let i=0;i<particles.length;i++){
-    const p=particles[i];
+  for(const t of targets) t.glow = Math.max(0, t.glow - dt*2.6);
+  for(const p of particles){
     if(p.locked){
-      // lerp to target
       p.x += (p.tx - p.x)* Math.min(1, dt*9);
       p.y += (p.ty - p.y)* Math.min(1, dt*9);
       p.vx*=0.82; p.vy*=0.82;
       continue;
     }
-    // wind
-    p.vx += wind.x;
-    p.vy += wind.y;
-    // gentle drift
-    p.vx += (Math.random()-0.5)*0.014;
-    p.vy += (Math.random()-0.5)*0.014;
-    // friction
+    p.vx += wind.x; p.vy += wind.y;
+    p.vx += (Math.random()-0.5)*0.014; p.vy += (Math.random()-0.5)*0.014;
     p.vx *= 0.985; p.vy *= 0.985;
-    // broom push
-    const dx=p.x - broom.x, dy=p.y - broom.y;
-    const d=Math.hypot(dx,dy);
-    const influence = broomR + p.r + 2;
+    const dx=p.x - broom.x, dy=p.y - broom.y; const d=Math.hypot(dx,dy); const influence = broomR + p.r + 2;
     if(d < influence && d>0.1){
-      const nx=dx/d, ny=dy/d;
-      const bv = Math.hypot(broom.vx,broom.vy);
-      // plus on est proche, plus on pousse; plus broom vite, plus on pousse
-      const push = (1 - d/influence)* 4.2 + bv*0.18 + (broom.active? 1.2:0.2);
-      p.vx += nx*push + broom.vx*0.26;
-      p.vy += ny*push + broom.vy*0.26;
-      // unstick from inside broom
-      const overlap = influence - d;
-      p.x += nx*overlap*0.5;
-      p.y += ny*overlap*0.5;
+      const nx=dx/d, ny=dy/d; const bv = Math.hypot(broom.vx,broom.vy);
+      const push = (1 - d/influence)* 4.35 + bv*0.2 + (broom.active? 1.25:0.2);
+      p.vx += nx*push + broom.vx*0.26; p.vy += ny*push + broom.vy*0.26;
+      const overlap = influence - d; p.x += nx*overlap*0.5; p.y += ny*overlap*0.5;
     }
-    // integrate
-    p.x += p.vx;
-    p.y += p.vy;
-    // bounds
+    p.x += p.vx; p.y += p.vy;
     if(p.x < a.x+6){ p.x=a.x+6; p.vx*=-0.55; }
     if(p.x > a.x+a.w-6){ p.x=a.x+a.w-6; p.vx*=-0.55; }
     if(p.y < a.y+6){ p.y=a.y+6; p.vy*=-0.55; }
     if(p.y > a.y+a.h-6){ p.y=a.y+a.h-6; p.vy*=-0.55; }
-    // obstacles collisions (circle)
     for(const ob of obstacles){
-      const od=Math.hypot(p.x-ob.x,p.y-ob.y);
-      const minD=ob.r + p.r + 3;
+      const od=Math.hypot(p.x-ob.x,p.y-ob.y); const minD=ob.r + p.r + 3;
       if(od < minD && od>0.1){
         const nx=(p.x-ob.x)/od, ny=(p.y-ob.y)/od;
-        p.x = ob.x + nx*minD;
-        p.y = ob.y + ny*minD;
-        const dot = p.vx*nx + p.vy*ny;
-        p.vx -= 1.7*dot*nx;
-        p.vy -= 1.7*dot*ny;
-        p.vx*=0.9; p.vy*=0.9;
+        p.x = ob.x + nx*minD; p.y = ob.y + ny*minD;
+        const dot = p.vx*nx + p.vy*ny; p.vx -= 1.75*dot*nx; p.vy -= 1.75*dot*ny; p.vx*=0.9; p.vy*=0.9;
       }
     }
   }
-  // try to lock targets: each unfilled target seeks nearest unlocked particle within snap radius and low speed
   let newlyLocked=0;
   for(const t of targets){
     if(t.filled) continue;
-    let best=null, bestD= 18, bestP=null;
+    let best=null, bestD= 18;
     for(const p of particles){
       if(p.locked) continue;
-      const sp = Math.hypot(p.vx,p.vy);
-      if(sp > 1.7) continue; // too fast
+      const sp = Math.hypot(p.vx,p.vy); if(sp > 1.75) continue;
       const d=Math.hypot(p.x - t.x, p.y - t.y);
       if(d < bestD){ bestD=d; best=p; }
     }
     if(best){
-      t.filled=true; t.locked=true; t.glow=1; best.locked=true; best.tx=t.x; best.ty=t.y; best.vx*=0.1; best.vy*=0.1;
+      t.filled=true; t.glow=1; best.locked=true; best.tx=t.x; best.ty=t.y; best.vx*=0.1; best.vy*=0.1;
       sfxLock(newlyLocked%7);
-      newlyLocked++; dustCollected++;
-      // score bump
-      score += 14;
+      // burst
+      for(let k=0;k<7;k++) bursts.push({x:t.x,y:t.y, vx:(Math.random()-0.5)*5, vy:(Math.random()-0.5)*5, life:1, r:1.2+Math.random()*1.5});
+      newlyLocked++; score += 14;
       if(newlyLocked===1) sfxSnap();
     }
   }
-  // for locked, update score display occasionally
   if(newlyLocked){
-    dustEl.textContent = String(targets.filter(t=>t.filled).length);
     SAVE.totalDust = (SAVE.totalDust||0)+newlyLocked;
+    // tick for combo
+    if(newlyLocked>=3) sfxTick();
   }
   const filled = targets.filter(t=>t.filled).length;
   const prog = targets.length? filled/targets.length : 0;
   progBar.style.width = (prog*100).toFixed(1)+'%';
   progText.textContent = Math.round(prog*100)+'%';
+  progBar.parentElement.setAttribute('aria-valuenow', String(Math.round(prog*100)));
   fillEl.textContent = `${filled}/${targets.length}`;
   dustEl.textContent = String(filled);
   scoreEl.textContent = String(score);
-  // check win
-  if(prog >= 0.92 && !finished){
-    finished=true;
-    onWin();
-  }
-  // gentle wind visualization fade
-  if(wind.dur>0){
-    // optional: add sparkle drift done in draw
-  }
+  if(prog >= 0.92 && !finished){ finished=true; onWin(); }
 }
-
+function spawnShootingStar(){
+  shootingStars.push({ x:-20, y: 20+Math.random()*90, vx: 520+Math.random()*260, vy: 90+Math.random()*70, life:1 });
+}
 function onWin(){
   const def=NIGHTS[level-1];
   const already = SAVE.unlocked.includes(def.id);
-  if(!already){
-    SAVE.unlocked.push(def.id);
-  }
-  SAVE.nuit = Math.max(SAVE.nuit||1, Math.min(7, level+ (already?0:0) + (level<7?1:0) ));
-  // if it's last night and all unlocked, nuit stays 7
+  if(!already) SAVE.unlocked.push(def.id);
+  // nuit max = max atteint
+  const maxN = Math.max(...SAVE.unlocked.map(id=> NIGHTS.findIndex(n=>n.id===id)+1), level);
+  SAVE.nuit = Math.min(7, Math.max(SAVE.nuit||1, isFinite(maxN)? maxN : level, level<7? level+1:7));
   if(level===7) SAVE.nuit=7;
-  else if(!already) SAVE.nuit = Math.max(SAVE.nuit, level+1);
   SAVE.bestScore = Math.max(SAVE.bestScore||0, score + 500);
   score = SAVE.bestScore;
   saveSave(SAVE);
-  // classement submission
-  if(hasClassement && atlas && typeof atlas.soumettreScore==='function'){
-    atlas.soumettreScore(score, `nuit ${level} — ${def.name}`).catch(()=>{});
+  if(caps.classement && atlas && typeof atlas.soumettreScore==='function'){
+    atlas.soumettreScore(score, `nuit ${level} — ${def.name}`).then(()=> toast('Score envoyé au classement ✨')).catch(()=>{});
   }
-  // also try to submit even if atlasJeu not yet but we can still call when available later
   sfxWin();
-  // show win overlay after short delay
-  setTimeout(()=> showWin(def, already), 380);
+  // big burst
+  const cen = normToCanvas(0.5,0.5);
+  for(let i=0;i<28;i++) bursts.push({x: cen.x + (Math.random()-0.5)*160, y: cen.y + (Math.random()-0.5)*120, vx:(Math.random()-0.5)*7, vy:(Math.random()-0.5)*7 -1, life:1, r:2+Math.random()*2});
+  setTimeout(()=> showWin(def, already), 420);
 }
 
 // --- Draw ---------------------------------------------------------------
 let starField=null;
 function makeStars(){
   starField=[];
-  for(let i=0;i<140;i++){
-    starField.push({ x: Math.random()*W, y: Math.random()*70+8, r: Math.random()*1.2+0.3, tw: Math.random()*Math.PI*2, s: 0.6+Math.random()*1.2 });
-  }
+  for(let i=0;i<140;i++) starField.push({ x: Math.random()*W, y: Math.random()*70+8, r: Math.random()*1.2+0.3, tw: Math.random()*Math.PI*2, s: 0.6+Math.random()*1.2 });
 }
 makeStars();
 function draw(){
-  // clear
   g.setTransform(DPR,0,0,DPR,0,0);
   g.clearRect(0,0,W,H);
-  // sky gradient
   const grad=g.createLinearGradient(0,0,0,160);
   grad.addColorStop(0,'#1e2e5e'); grad.addColorStop(0.5,'#141f3f'); grad.addColorStop(1,'#0a1628');
   g.fillStyle=grad; g.fillRect(0,0,W,130);
-  // stars twinkle
   const t=Date.now()*0.001;
   g.save();
   for(const s of starField){
     const a= 0.35 + Math.sin(t*s.s + s.tw)*0.35 + 0.3;
     g.globalAlpha = Math.max(0, Math.min(1, a));
-    g.fillStyle='#e6eefc';
-    g.beginPath(); g.arc(s.x, s.y, s.r, 0, Math.PI*2); g.fill();
+    g.fillStyle='#e6eefc'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, Math.PI*2); g.fill();
     if(s.r>1){ g.globalAlpha*=0.3; g.beginPath(); g.arc(s.x,s.y,s.r*2.2,0,Math.PI*2); g.fill(); }
   }
   g.restore();
-  // moon
-  g.save();
-  g.globalAlpha=0.95;
-  g.fillStyle='#fff2b8';
-  g.beginPath(); g.arc(W-92, 52, 22, 0, Math.PI*2); g.fill();
-  g.fillStyle='#0a1628';
-  g.globalAlpha=0.12;
-  g.beginPath(); g.arc(W-84, 46, 6, 0, Math.PI*2); g.fill();
-  g.beginPath(); g.arc(W-96, 60, 3, 0, Math.PI*2); g.fill();
-  g.restore();
-  // city silhouette back
-  g.fillStyle='#0c1c34';
-  g.beginPath();
-  g.moveTo(0,130);
-  const city=[0, 28, 44, 34, 62, 52, 80, 38, 110, 58, 140, 42, 170, 62, 200, 36, 240, 54, 280, 32, 320, 48, 360, 30, 400, 56, 440, 34, 480, 50, 520, 28, 560, 60, 600, 36, 640, 48, 680, 26, 720, 54, 760, 32, 800, 62, 860, 36, 900, 50];
-  for(let i=0;i<city.length;i+=2) g.lineTo(city[i], 130 - city[i+1]*0.45);
-  g.lineTo(W,130); g.lineTo(W,152); g.lineTo(0,152); g.closePath(); g.fill();
-  // windows
-  g.fillStyle='#f5d76e';
-  g.globalAlpha=0.9;
-  for(let i=0;i<22;i++){
-    const x= 22 + i*41 + Math.sin(i*1.7)*8;
-    const y= 92 + (i%3)*12;
-    const on = (Math.sin(t*0.7 + i*1.3)> -0.2);
-    if(!on) continue;
-    g.globalAlpha= 0.35 + Math.sin(t*1.1+i)*0.25;
-    g.fillRect(x, y, 6, 7);
-    g.fillRect(x+14, y+4, 5, 6);
-  }
-  g.globalAlpha=1;
-  // roof area shadow + base
-  const a=area();
-  g.save();
-  g.shadowColor='#000a'; g.shadowBlur=18; g.shadowOffsetY=8;
-  g.fillStyle='#0e2444';
-  roundRect(g, a.x-2, a.y-2, a.w+4, a.h+4, a.r+4); g.fill();
-  g.restore();
-  // roof fill with subtle texture
-  g.fillStyle='#0f2a52';
-  roundRect(g, a.x, a.y, a.w, a.h, a.r); g.fill();
-  // tiles pattern
-  g.save();
-  g.beginPath(); roundRect(g, a.x, a.y, a.w, a.h, a.r); g.clip();
-  g.strokeStyle='#132d5a'; g.lineWidth=1; g.globalAlpha=0.9;
-  for(let y=a.y+14; y<a.y+a.h; y+=18){
-    g.beginPath(); g.moveTo(a.x, y); g.lineTo(a.x+a.w, y); g.stroke();
-  }
-  for(let x=a.x+26; x<a.x+a.w; x+=36){
-    for(let y=a.y+8; y<a.y+a.h; y+=18){
-      const off = ((Math.floor((y-a.y)/18)%2)? 18:0);
-      g.beginPath(); g.moveTo(x+off, y); g.lineTo(x+off, y+10); g.stroke();
-    }
-  }
-  // vignette inside roof
-  const rg=g.createRadialGradient(a.x+a.w*0.5, a.y+a.h*0.45, Math.min(a.w,a.h)*0.28, a.x+a.w*0.5, a.y+a.h*0.5, Math.max(a.w,a.h)*0.85);
-  rg.addColorStop(0,'#0000'); rg.addColorStop(1,'#0006');
-  g.fillStyle=rg; g.fillRect(a.x,a.y,a.w,a.h);
-  g.restore();
-  // obstacles (chimneys)
-  for(const ob of obstacles){
-    g.save();
-    g.shadowColor='#0008'; g.shadowBlur=12; g.shadowOffsetY=6;
-    // chimney body
-    g.fillStyle='#1a2f5a';
-    g.beginPath(); g.arc(ob.x, ob.y, ob.r, 0, Math.PI*2); g.fill();
-    // top rim
-    g.fillStyle='#233a6a';
-    g.beginPath(); g.arc(ob.x, ob.y - ob.r*0.45, ob.r*0.72, 0, Math.PI*2); g.fill();
-    // brick lines
-    g.strokeStyle='#0a1628'; g.globalAlpha=0.45; g.lineWidth=1;
-    g.beginPath(); g.arc(ob.x, ob.y, ob.r*0.55, 0.2, Math.PI*0.9); g.stroke();
-    // smoke faint
-    g.globalAlpha=0.08;
-    g.fillStyle='#c8d7f5';
-    g.beginPath(); g.arc(ob.x+ ob.r*0.18, ob.y - ob.r*0.9 - Math.sin(t*0.6)*2, 6, 0, Math.PI*2); g.fill();
-    g.beginPath(); g.arc(ob.x - ob.r*0.12, ob.y - ob.r*1.35 - Math.cos(t*0.5)*2, 4, 0, Math.PI*2); g.fill();
+  // shooting stars trail
+  for(const s of shootingStars){
+    g.save(); g.globalAlpha = s.life*0.9; g.strokeStyle='#fff'; g.lineWidth=1.6; g.shadowColor='#ffec9a'; g.shadowBlur=8;
+    g.beginPath(); g.moveTo(s.x-18, s.y-6); g.lineTo(s.x, s.y); g.stroke();
+    g.fillStyle='#fff'; g.beginPath(); g.arc(s.x,s.y,1.8,0,Math.PI*2); g.fill();
     g.restore();
   }
-  // constellation faint lines (always)
-  g.save();
-  g.strokeStyle='#f5d76e'; g.lineWidth=1.2; g.globalAlpha=0.22; g.setLineDash([6,7]); g.lineCap='round';
-  const def=NIGHTS[level-1];
-  for(const [ai,bi] of def.edges){
-    const pa=normToCanvas(def.pts[ai][0], def.pts[ai][1]);
-    const pb=normToCanvas(def.pts[bi][0], def.pts[bi][1]);
-    g.beginPath(); g.moveTo(pa.x, pa.y); g.lineTo(pb.x, pb.y); g.stroke();
+  g.save(); g.globalAlpha=0.95; g.fillStyle='#fff2b8'; g.beginPath(); g.arc(W-92, 52, 22, 0, Math.PI*2); g.fill(); g.fillStyle='#0a1628'; g.globalAlpha=0.12; g.beginPath(); g.arc(W-84, 46, 6, 0, Math.PI*2); g.fill(); g.beginPath(); g.arc(W-96, 60, 3, 0, Math.PI*2); g.fill(); g.restore();
+  g.fillStyle='#0c1c34'; g.beginPath(); g.moveTo(0,130);
+  const city=[0,28,44,34,62,52,80,38,110,58,140,42,170,62,200,36,240,54,280,32,320,48,360,30,400,56,440,34,480,50,520,28,560,60,600,36,640,48,680,26,720,54,760,32,800,62,860,36,900,50];
+  for(let i=0;i<city.length;i+=2) g.lineTo(city[i], 130 - city[i+1]*0.45);
+  g.lineTo(W,130); g.lineTo(W,152); g.lineTo(0,152); g.closePath(); g.fill();
+  g.fillStyle='#f5d76e'; g.globalAlpha=0.9;
+  for(let i=0;i<22;i++){
+    const x= 22 + i*41 + Math.sin(i*1.7)*8; const y= 92 + (i%3)*12;
+    const on = (Math.sin(t*0.7 + i*1.3)> -0.2); if(!on) continue;
+    g.globalAlpha= 0.35 + Math.sin(t*1.1+i)*0.25; g.fillRect(x, y, 6, 7); g.fillRect(x+14, y+4, 5, 6);
   }
-  g.setLineDash([]);
+  g.globalAlpha=1;
+  const a=area();
+  g.save(); g.shadowColor='#000a'; g.shadowBlur=18; g.shadowOffsetY=8; g.fillStyle='#0e2444'; roundRect(g, a.x-2, a.y-2, a.w+4, a.h+4, a.r+4); g.fill(); g.restore();
+  g.fillStyle='#0f2a52'; roundRect(g, a.x, a.y, a.w, a.h, a.r); g.fill();
+  g.save(); g.beginPath(); roundRect(g, a.x, a.y, a.w, a.h, a.r); g.clip();
+  g.strokeStyle='#132d5a'; g.lineWidth=1; g.globalAlpha=0.9;
+  for(let y=a.y+14; y<a.y+a.h; y+=18){ g.beginPath(); g.moveTo(a.x, y); g.lineTo(a.x+a.w, y); g.stroke(); }
+  for(let x=a.x+26; x<a.x+a.w; x+=36){ for(let y=a.y+8; y<a.y+a.h; y+=18){ const off = ((Math.floor((y-a.y)/18)%2)? 18:0); g.beginPath(); g.moveTo(x+off, y); g.lineTo(x+off, y+10); g.stroke(); } }
+  const rg=g.createRadialGradient(a.x+a.w*0.5, a.y+a.h*0.45, Math.min(a.w,a.h)*0.28, a.x+a.w*0.5, a.y+a.h*0.5, Math.max(a.w,a.h)*0.85);
+  rg.addColorStop(0,'#0000'); rg.addColorStop(1,'#0006'); g.fillStyle=rg; g.fillRect(a.x,a.y,a.w,a.h);
   g.restore();
-  // targets: halos
+  for(const ob of obstacles){
+    g.save(); g.shadowColor='#0008'; g.shadowBlur=12; g.shadowOffsetY=6;
+    g.fillStyle='#1a2f5a'; g.beginPath(); g.arc(ob.x, ob.y, ob.r, 0, Math.PI*2); g.fill();
+    g.fillStyle='#233a6a'; g.beginPath(); g.arc(ob.x, ob.y - ob.r*0.45, ob.r*0.72, 0, Math.PI*2); g.fill();
+    g.strokeStyle='#0a1628'; g.globalAlpha=0.45; g.lineWidth=1; g.beginPath(); g.arc(ob.x, ob.y, ob.r*0.55, 0.2, Math.PI*0.9); g.stroke();
+    g.globalAlpha=0.08; g.fillStyle='#c8d7f5'; g.beginPath(); g.arc(ob.x+ ob.r*0.18, ob.y - ob.r*0.9 - Math.sin(t*0.6)*2, 6, 0, Math.PI*2); g.fill(); g.beginPath(); g.arc(ob.x - ob.r*0.12, ob.y - ob.r*1.35 - Math.cos(t*0.5)*2, 4, 0, Math.PI*2); g.fill();
+    g.restore();
+  }
+  g.save(); g.strokeStyle='#f5d76e'; g.lineWidth=1.2; g.globalAlpha=0.22; g.setLineDash([6,7]); g.lineCap='round';
+  const def=NIGHTS[level-1];
+  for(const [ai,bi] of def.edges){ const pa=normToCanvas(def.pts[ai][0], def.pts[ai][1]); const pb=normToCanvas(def.pts[bi][0], def.pts[bi][1]); g.beginPath(); g.moveTo(pa.x, pa.y); g.lineTo(pb.x, pb.y); g.stroke(); }
+  g.setLineDash([]); g.restore();
   for(const tt of targets){
-    // outer glow if filled
     if(tt.filled){
       const grd=g.createRadialGradient(tt.x, tt.y, 2, tt.x, tt.y, 22);
-      grd.addColorStop(0, `hsla(45,100%,70%,${0.45*tt.glow + 0.18})`);
-      grd.addColorStop(0.5, `hsla(45,100%,75%,${0.18*tt.glow+0.08})`);
-      grd.addColorStop(1, 'transparent');
-      g.fillStyle=grd;
-      g.beginPath(); g.arc(tt.x, tt.y, 22, 0, Math.PI*2); g.fill();
-      // core star
-      g.fillStyle= `hsla(45,100%,88%,${0.95})`;
-      g.shadowColor='#f5d76e'; g.shadowBlur=10;
-      g.beginPath(); g.arc(tt.x, tt.y, 3.2, 0, Math.PI*2); g.fill();
-      g.shadowBlur=0;
-      // small sparkle
-      g.strokeStyle='#fff'; g.globalAlpha=0.9; g.lineWidth=1;
-      g.beginPath(); g.moveTo(tt.x-5, tt.y); g.lineTo(tt.x+5, tt.y); g.moveTo(tt.x, tt.y-5); g.lineTo(tt.x, tt.y+5); g.stroke(); g.globalAlpha=1;
+      grd.addColorStop(0, `hsla(45,100%,70%,${0.45*tt.glow + 0.18})`); grd.addColorStop(0.5, `hsla(45,100%,75%,${0.18*tt.glow+0.08})`); grd.addColorStop(1, 'transparent');
+      g.fillStyle=grd; g.beginPath(); g.arc(tt.x, tt.y, 22, 0, Math.PI*2); g.fill();
+      g.fillStyle= `hsla(45,100%,88%,${0.95})`; g.shadowColor='#f5d76e'; g.shadowBlur=10; g.beginPath(); g.arc(tt.x, tt.y, 3.2, 0, Math.PI*2); g.fill(); g.shadowBlur=0;
+      g.strokeStyle='#fff'; g.globalAlpha=0.9; g.lineWidth=1; g.beginPath(); g.moveTo(tt.x-5, tt.y); g.lineTo(tt.x+5, tt.y); g.moveTo(tt.x, tt.y-5); g.lineTo(tt.x, tt.y+5); g.stroke(); g.globalAlpha=1;
     } else {
-      // faint target ring
-      g.strokeStyle='#f5d76e'; g.globalAlpha=0.38; g.lineWidth=1.2; g.setLineDash([3,5]);
-      g.beginPath(); g.arc(tt.x, tt.y, 10, 0, Math.PI*2); g.stroke();
-      g.setLineDash([]); g.globalAlpha=1;
+      g.strokeStyle='#f5d76e'; g.globalAlpha=0.38; g.lineWidth=1.2; g.setLineDash([3,5]); g.beginPath(); g.arc(tt.x, tt.y, 10, 0, Math.PI*2); g.stroke(); g.setLineDash([]); g.globalAlpha=1;
       g.fillStyle='rgba(245,215,110,0.14)'; g.beginPath(); g.arc(tt.x, tt.y, 5, 0, Math.PI*2); g.fill();
     }
   }
-  // if filled, draw bright connections between filled targets (where both ends filled)
-  g.save();
-  g.strokeStyle='#ffec9a'; g.lineWidth=2; g.globalAlpha=0.85; g.shadowColor='#f5d76e'; g.shadowBlur=8; g.lineCap='round';
+  g.save(); g.strokeStyle='#ffec9a'; g.lineWidth=2; g.globalAlpha=0.85; g.shadowColor='#f5d76e'; g.shadowBlur=8; g.lineCap='round';
   for(const [ai,bi] of def.edges){
     const paN=def.pts[ai], pbN=def.pts[bi];
-    // find corresponding target indices nearest to endpoints (approx)
-    // Instead: light edge if all intermediate targets along edge are filled (sampled)
-    // Check if edge is covered: all sampled points for that edge have nearest target filled
-    // Simpler: if both endpoint targets (closest) are filled, light it.
     let foundA=null, foundB=null, bestA=1e9, bestB=1e9;
-    for(const tt of targets){
-      const da=Math.hypot(tt.nx - paN[0], tt.ny - paN[1]);
-      const db=Math.hypot(tt.nx - pbN[0], tt.ny - pbN[1]);
-      if(da<bestA){bestA=da; foundA=tt}
-      if(db<bestB){bestB=db; foundB=tt}
-    }
-    if(foundA && foundB && foundA.filled && foundB.filled){
-      // Also require at least 70% of this edge's intermediate points filled - approximate by checking count
-      const pa=normToCanvas(paN[0], paN[1]), pb=normToCanvas(pbN[0], pbN[1]);
-      g.beginPath(); g.moveTo(pa.x, pa.y); g.lineTo(pb.x, pb.y); g.stroke();
-    }
+    for(const tt of targets){ const da=Math.hypot(tt.nx - paN[0], tt.ny - paN[1]); const db=Math.hypot(tt.nx - pbN[0], tt.ny - pbN[1]); if(da<bestA){bestA=da; foundA=tt} if(db<bestB){bestB=db; foundB=tt} }
+    if(foundA && foundB && foundA.filled && foundB.filled){ const pa=normToCanvas(paN[0], paN[1]), pb=normToCanvas(pbN[0], pbN[1]); g.beginPath(); g.moveTo(pa.x, pa.y); g.lineTo(pb.x, pb.y); g.stroke(); }
   }
   g.restore();
-  // particles
   for(const p of particles){
-    // glow
     if(p.locked){
-      // locked = bright star
-      g.fillStyle='#fff9d0';
-      g.shadowColor='#f5d76e'; g.shadowBlur=14;
-      g.beginPath(); g.arc(p.x, p.y, p.r+1.2, 0, Math.PI*2); g.fill();
-      g.shadowBlur=0;
+      g.fillStyle='#fff9d0'; g.shadowColor='#f5d76e'; g.shadowBlur=14; g.beginPath(); g.arc(p.x, p.y, p.r+1.2, 0, Math.PI*2); g.fill(); g.shadowBlur=0;
       g.fillStyle='#ffec9a'; g.beginPath(); g.arc(p.x, p.y, p.r*0.7, 0, Math.PI*2); g.fill();
     } else {
-      // twinkle
-      const tw = 0.70 + Math.sin(t*1.9 + p.phase)*0.30;
-      g.globalAlpha = p.a * tw;
-      // halo
+      const tw = 0.70 + Math.sin(t*1.9 + p.phase)*0.30; g.globalAlpha = p.a * tw;
       const gh=g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r*3.2);
-      gh.addColorStop(0,'rgba(255,236,154,0.9)');
-      gh.addColorStop(0.5,'rgba(245,215,110,0.35)');
-      gh.addColorStop(1,'transparent');
-      g.fillStyle=gh;
-      g.beginPath(); g.arc(p.x,p.y,p.r*3.2,0,Math.PI*2); g.fill();
-      g.globalAlpha=1;
-      g.fillStyle='#fff6d6';
-      g.beginPath(); g.arc(p.x,p.y,p.r,0,Math.PI*2); g.fill();
-      // sparkle core
-      g.fillStyle='#ffffff';
-      g.globalAlpha=0.95;
-      g.beginPath(); g.arc(p.x - p.r*0.35, p.y - p.r*0.35, p.r*0.35,0,Math.PI*2); g.fill();
-      g.globalAlpha=1;
+      gh.addColorStop(0,'rgba(255,236,154,0.9)'); gh.addColorStop(0.5,'rgba(245,215,110,0.35)'); gh.addColorStop(1,'transparent');
+      g.fillStyle=gh; g.beginPath(); g.arc(p.x,p.y,p.r*3.2,0,Math.PI*2); g.fill(); g.globalAlpha=1;
+      g.fillStyle='#fff6d6'; g.beginPath(); g.arc(p.x,p.y,p.r,0,Math.PI*2); g.fill();
+      g.fillStyle='#ffffff'; g.globalAlpha=0.95; g.beginPath(); g.arc(p.x - p.r*0.35, p.y - p.r*0.35, p.r*0.35,0,Math.PI*2); g.fill(); g.globalAlpha=1;
     }
   }
-  // wind streaks
+  // bursts
+  for(const b of bursts){
+    g.globalAlpha = Math.max(0, b.life)*0.85;
+    g.fillStyle='#ffec9a'; g.shadowColor='#f5d76e'; g.shadowBlur=6;
+    g.beginPath(); g.arc(b.x,b.y,b.r,0,Math.PI*2); g.fill();
+    g.shadowBlur=0; g.globalAlpha=1;
+  }
   if(wind.dur>0 && (Math.abs(wind.x)>0.005 || Math.abs(wind.y)>0.005)){
     g.save(); g.globalAlpha=0.18; g.strokeStyle='#c8d7f5'; g.lineWidth=1;
-    for(let i=0;i<14;i++){
-      const x= (i*67 + t*90) % (a.w+40) + a.x -20;
-      const y= a.y + 30 + (i*41)%(a.h-60);
-      const len= 18 + (i%3)*10;
-      g.beginPath(); g.moveTo(x,y); g.lineTo(x + wind.x* 380, y + wind.y* 380 + Math.sin(t+i)*2); g.stroke();
-    }
+    for(let i=0;i<14;i++){ const x= (i*67 + t*90) % (a.w+40) + a.x -20; const y= a.y + 30 + (i*41)%(a.h-60); g.beginPath(); g.moveTo(x,y); g.lineTo(x + wind.x* 380, y + wind.y* 380 + Math.sin(t+i)*2); g.stroke(); }
     g.restore();
   }
-  // broom
   drawBroom();
 }
-function roundRect(ctx,x,y,w,h,r){
-  r=Math.min(r, w/2, h/2);
-  ctx.beginPath();
-  ctx.moveTo(x+r,y);
-  ctx.arcTo(x+w,y,x+w,y+h,r);
-  ctx.arcTo(x+w,y+h,x,y+h,r);
-  ctx.arcTo(x,y+h,x,y,r);
-  ctx.arcTo(x,y,x+w,y,r);
-  ctx.closePath();
-}
+function roundRect(ctx,x,y,w,h,r){ r=Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 function drawBroom(){
-  const x=broom.x, y=broom.y;
-  const vx=broom.vx, vy=broom.vy;
-  const ang = Math.atan2(vy, vx);
-  const speed = Math.hypot(vx,vy);
-  const tilt = Math.min(0.55, speed*0.08);
-  g.save();
-  g.translate(x,y);
-  g.rotate(ang*0.25 + tilt*0.3);
-  // shadow
+  const x=broom.x, y=broom.y; const vx=broom.vx, vy=broom.vy; const ang = Math.atan2(vy, vx); const speed = Math.hypot(vx,vy); const tilt = Math.min(0.55, speed*0.08);
+  g.save(); g.translate(x,y); g.rotate(ang*0.25 + tilt*0.3);
   g.fillStyle='rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(6,14,28,10,0,0,Math.PI*2); g.fill();
-  // handle wood
-  g.strokeStyle='#8a5a2a'; g.lineWidth=7; g.lineCap='round';
-  g.beginPath(); g.moveTo(0,0); g.lineTo(38, -14); g.stroke();
-  g.strokeStyle='#a67c52'; g.lineWidth=3;
-  g.beginPath(); g.moveTo(6, -2); g.lineTo(28, -11); g.stroke();
-  // ferrule
-  g.fillStyle='#c8d7f5'; g.fillRect(-2,-7,10,14);
-  g.fillStyle='#a8b8d8'; g.fillRect(4,-7,2,14);
-  // bristles
-  g.fillStyle='#f5d76e';
-  g.beginPath();
-  g.moveTo(-2,-10); g.lineTo(-32,-18); g.lineTo(-30,-13); g.lineTo(-2,-6); g.closePath(); g.fill();
-  g.beginPath();
-  g.moveTo(-2,-5); g.lineTo(-34,-4); g.lineTo(-34,4); g.lineTo(-2,5); g.closePath(); g.fill();
-  g.beginPath();
-  g.moveTo(-2,6); g.lineTo(-30,13); g.lineTo(-32,18); g.lineTo(-2,10); g.closePath(); g.fill();
-  // bristle lines
-  g.strokeStyle='#e8be3a'; g.lineWidth=1; g.globalAlpha=0.9;
-  for(let i=-14;i<=14;i+=5){
-    g.beginPath(); g.moveTo(-4,i*0.7); g.lineTo(-28,i*0.85); g.stroke();
-  }
-  g.globalAlpha=1;
-  // sparkle at tip when active
-  if(broom.active){
-    g.fillStyle='#fff'; g.globalAlpha=0.85;
-    g.beginPath(); g.arc(-28,0,2.2,0,Math.PI*2); g.fill();
-    g.globalAlpha=0.45; g.beginPath(); g.arc(-28,0,7,0,Math.PI*2); g.fill(); g.globalAlpha=1;
-  }
+  g.strokeStyle='#8a5a2a'; g.lineWidth=7; g.lineCap='round'; g.beginPath(); g.moveTo(0,0); g.lineTo(38, -14); g.stroke();
+  g.strokeStyle='#a67c52'; g.lineWidth=3; g.beginPath(); g.moveTo(6, -2); g.lineTo(28, -11); g.stroke();
+  g.fillStyle='#c8d7f5'; g.fillRect(-2,-7,10,14); g.fillStyle='#a8b8d8'; g.fillRect(4,-7,2,14);
+  g.fillStyle='#f5d76e'; g.beginPath(); g.moveTo(-2,-10); g.lineTo(-32,-18); g.lineTo(-30,-13); g.lineTo(-2,-6); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-2,-5); g.lineTo(-34,-4); g.lineTo(-34,4); g.lineTo(-2,5); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-2,6); g.lineTo(-30,13); g.lineTo(-32,18); g.lineTo(-2,10); g.closePath(); g.fill();
+  g.strokeStyle='#e8be3a'; g.lineWidth=1; g.globalAlpha=0.9; for(let i=-14;i<=14;i+=5){ g.beginPath(); g.moveTo(-4,i*0.7); g.lineTo(-28,i*0.85); g.stroke(); } g.globalAlpha=1;
+  if(broom.active){ g.fillStyle='#fff'; g.globalAlpha=0.85; g.beginPath(); g.arc(-28,0,2.2,0,Math.PI*2); g.fill(); g.globalAlpha=0.45; g.beginPath(); g.arc(-28,0,7,0,Math.PI*2); g.fill(); g.globalAlpha=1; }
   g.restore();
-  // radius hint faint
-  if(broom.active){
-    g.save(); g.strokeStyle='rgba(245,215,110,0.18)'; g.lineWidth=1; g.setLineDash([4,6]);
-    g.beginPath(); g.arc(x,y,34,0,Math.PI*2); g.stroke(); g.restore();
-  }
+  if(broom.active){ g.save(); g.strokeStyle='rgba(245,215,110,0.18)'; g.lineWidth=1; g.setLineDash([4,6]); g.beginPath(); g.arc(x,y,34,0,Math.PI*2); g.stroke(); g.restore(); }
 }
 
 // --- Overlays -----------------------------------------------------------
-function show(html){
-  overlay.innerHTML = html;
-  overlay.style.pointerEvents='auto';
-  overlay.firstElementChild?.focus?.();
-}
-function hideOverlay(){ overlay.innerHTML=''; overlay.style.pointerEvents='none'; }
+function show(html){ overlay.innerHTML = html; overlay.style.pointerEvents='auto'; paused=true; overlay.firstElementChild?.focus?.(); }
+function hideOverlay(){ overlay.innerHTML=''; overlay.style.pointerEvents='none'; paused=false; lastT=performance.now(); }
 function showIntro(){
+  const touch = isTouchDevice();
   show(`<div class="card" role="dialog" aria-label="Bienvenue">
     <div class="badge">✨ nuit 1 — balai en main</div>
     <h2>La poussière revient chaque nuit</h2>
     <p>Elle s’accroche aux tuiles, entre les cheminées.<br> <b style="color:var(--gold2)">Balaie-la</b> vers les pointillés : chaque tas qui s’y pose rallume un fragment d’étoile.</p>
-    <p style="font-size:12px;color:var(--muted);margin-top:10px">Astuce : reste doucement sur un pointillé pour que la poussière s’y fixe. Un souffle (<kbd>Espace</kbd>) dégage les recoins.</p>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px">${touch? 'Glisse ton doigt pour balayer. Reste doucement sur un pointillé pour fixer la poussière.' : 'Souris ou <kbd>WASD</kbd> pour balayer. Reste doucement sur un pointillé pour fixer la poussière.'} Un souffle (<kbd>Espace</kbd>) dégage les recoins.</p>
     <div class="row">
       <button class="btn primary" id="btnGo">Balayer</button>
-      <button class="btn" id="btnSkip">Passer</button>
+      <button class="btn" id="btnHow">Comment jouer ?</button>
     </div>
-    <div class="hint">Sauvegarde : ${hasProgression?'liée à ton compte Atlas':'mémoire locale'} · Progression conservée</div>
+    <div class="hint">Sauvegarde : ${caps.progression?'liée à ton compte Atlas':'mémoire locale'} · Progression conservée</div>
   </div>`);
-  $('btnGo')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); });
-  $('btnSkip')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); });
+  $('btnGo')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); toast('Bonne nuit — balaie doucement ✨'); });
+  $('btnHow')?.addEventListener('click', showHelp);
+}
+function showHelp(){
+  show(`<div class="card" role="dialog" aria-label="Aide">
+    <div class="badge">✦ mode d’emploi du balayeur</div>
+    <h2>Comment ça marche ?</h2>
+    <div style="text-align:left;font-size:13px;color:#c8d7f5;line-height:1.6;margin:10px 0">
+      <b style="color:var(--gold2)">But :</b> remplir tous les pointillés (≈92%) pour rallumer la constellation.<br>
+      <b>Balayer :</b> souris/doigt ou <kbd>WASD</kbd> + <kbd>Flèches</kbd>. La poussière est poussée par le balai ; ralentis près des cibles pour qu’elle s’y fixe.<br>
+      <b>Souffle :</b> <kbd>Espace</kbd> expulse la poussière autour du balai — utile coincée derrière les cheminées.<br>
+      <b>Vent :</b> des rafales poussent tout. Anticipe, mets-toi à l’abri des cheminées.<br>
+      <b>Herbier :</b> <kbd>H</kbd> voir les 7 constellations. <kbd>1-7</kbd> sauter de nuit. <kbd>R</kbd> recommencer.<br>
+      <b>Score :</b> 14 pts par poussière fixée + 500 par ciel révélé. Classement en <i>desc</i> (plus haut gagne).
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnOk">Compris</button>
+      <button class="btn" id="btnHerbFromHelp">Herbier</button>
+    </div>
+  </div>`);
+  SAVE.seenHelp=true; saveSave(SAVE);
+  $('btnOk')?.addEventListener('click', hideOverlay);
+  $('btnHerbFromHelp')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
 }
 function showWin(def, already){
   const isLast = level===7;
-  const next = isLast? null : NIGHTS[level]; // level is current, next is level (0-index)
+  const next = isLast? null : NIGHTS[level];
   const totalUnlocked=SAVE.unlocked.length;
   const html = `<div class="card" role="dialog" aria-label="Constellation révélée">
     <div class="badge">✦ constellation révélée</div>
@@ -882,57 +712,45 @@ function showWin(def, already){
     </div>
     <div style="margin-top:10px;font-size:12px;color:var(--muted)">${already? 'Déjà à l’herbier — poussière bonus ajoutée.':'Ajoutée à l’herbier.'} · Score <b style="color:var(--gold2)">${score}</b> · ${totalUnlocked}/7 constellations</div>
     <div class="row">
-      ${isLast ? `<button class="btn primary" id="btnRevoir">Revoir l’herbier</button><button class="btn" id="btnRejouer">Rejouer la nuit 7</button>` : `<button class="btn primary" id="btnNext">${SAVE.unlocked.includes(next?.id) ? 'Nuit suivante' : 'Nuit suivante — '+ next.name}</button><button class="btn" id="btnHerb2">Herbier</button>`}
-      ${hasClassement? `<button class="btn small" id="btnLB">Classement</button>`:''}
+      ${isLast ? `<button class="btn primary" id="btnRevoir">Herbier</button><button class="btn" id="btnRejouer">Rejouer la nuit 7</button>` : `<button class="btn primary" id="btnNext">${SAVE.unlocked.includes(next?.id) ? 'Nuit suivante' : 'Nuit suivante — '+ next.name}</button><button class="btn" id="btnHerb2">Herbier</button>`}
+      ${caps.classement? `<button class="btn small" id="btnLB">Classement</button>`:''}
+      <button class="btn small ghost" id="btnShare">Partager</button>
     </div>
     ${isLast && totalUnlocked===7 ? `<p style="margin-top:12px;color:var(--ok);font-weight:700">🌌 Ciel complet — les 7 toits chantent enfin ensemble.</p>`:''}
   </div>`;
   show(html);
-  // draw mini
   requestAnimationFrame(()=>{
-    const mc=$('mini'); if(!mc) return; const mg=mc.getContext('2d'); const Wm=360,Hm=92;
-    mg.clearRect(0,0,Wm,Hm);
+    const mc=$('mini'); if(!mc) return; const mg=mc.getContext('2d'); mg.clearRect(0,0,360,92);
     mg.strokeStyle='rgba(245,215,110,0.22)'; mg.setLineDash([4,5]); mg.lineWidth=1.5;
-    for(const [a,b] of def.edges){
-      const pa={x: 60+ def.pts[a][0]*240, y: 12+ def.pts[a][1]*68};
-      const pb={x: 60+ def.pts[b][0]*240, y: 12+ def.pts[b][1]*68};
-      mg.beginPath(); mg.moveTo(pa.x,pa.y); mg.lineTo(pb.x,pb.y); mg.stroke();
-    }
-    mg.setLineDash([]);
-    mg.fillStyle='#ffec9a'; mg.shadowColor='#f5d76e'; mg.shadowBlur=10;
-    for(const p of def.pts){ const x=60+p[0]*240, y=12+p[1]*68; mg.beginPath(); mg.arc(x,y,3.2,0,Math.PI*2); mg.fill(); }
-    mg.shadowBlur=0;
-    // bright edges
+    for(const [a,b] of def.edges){ const pa={x: 60+ def.pts[a][0]*240, y: 12+ def.pts[a][1]*68}; const pb={x: 60+ def.pts[b][0]*240, y: 12+ def.pts[b][1]*68}; mg.beginPath(); mg.moveTo(pa.x,pa.y); mg.lineTo(pb.x,pb.y); mg.stroke(); }
+    mg.setLineDash([]); mg.fillStyle='#ffec9a'; mg.shadowColor='#f5d76e'; mg.shadowBlur=10;
+    for(const p of def.pts){ const x=60+p[0]*240, y=12+p[1]*68; mg.beginPath(); mg.arc(x,y,3.2,0,Math.PI*2); mg.fill(); } mg.shadowBlur=0;
     mg.strokeStyle='#ffec9a'; mg.lineWidth=1.6; mg.globalAlpha=0.95; mg.shadowColor='#f5d76e'; mg.shadowBlur=6;
-    for(const [a,b] of def.edges){
-      const pa={x: 60+ def.pts[a][0]*240, y: 12+ def.pts[a][1]*68};
-      const pb={x: 60+ def.pts[b][0]*240, y: 12+ def.pts[b][1]*68};
-      mg.beginPath(); mg.moveTo(pa.x,pa.y); mg.lineTo(pb.x,pb.y); mg.stroke();
-    }
+    for(const [a,b] of def.edges){ const pa={x: 60+ def.pts[a][0]*240, y: 12+ def.pts[a][1]*68}; const pb={x: 60+ def.pts[b][0]*240, y: 12+ def.pts[b][1]*68}; mg.beginPath(); mg.moveTo(pa.x,pa.y); mg.lineTo(pb.x,pb.y); mg.stroke(); }
   });
-  $('btnNext')?.addEventListener('click', ()=>{
-    level = Math.min(7, level+1);
-    saveSave(SAVE); buildLevel(level); hideOverlay();
+  $('btnNext')?.addEventListener('click', ()=>{ level = Math.min(7, level+1); saveSave(SAVE); buildLevel(level); });
+  $('btnHerb2')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnRevoir')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnRejouer')?.addEventListener('click', ()=>{ buildLevel(7); });
+  $('btnShare')?.addEventListener('click', async ()=>{
+    const txt=`J’ai révélé ${totalUnlocked}/7 constellations dans Le Balayeur d’Étoiles ✨ — score ${score}`;
+    try{ if(navigator.share) await navigator.share({title:document.title, text:txt, url:location.href}); else await navigator.clipboard.writeText(txt+' '+location.href); toast('Lien copié ✨'); }catch{ try{ await navigator.clipboard.writeText(txt); toast('Texte copié'); }catch{ toast(txt); } }
   });
-  $('btnHerb2')?.addEventListener('click', openHerbier);
-  $('btnRevoir')?.addEventListener('click', openHerbier);
-  $('btnRejouer')?.addEventListener('click', ()=>{ buildLevel(7); hideOverlay(); });
   $('btnLB')?.addEventListener('click', async ()=>{
-    if(!atlas || !hasClassement) return;
+    if(!atlas || !caps.classement) return toast('Classement indisponible hors ligne');
     try{
       const lb= await atlas.classement(20);
-      alert('Classement — ' + (lb?.titre||'Ciels révélés') + '\n' + (lb?.entrees||[]).map((e,i)=> `${i+1}. ${e.pseudo||'—'} — ${e.score} ${lb.unite||''}`).join('\n') || 'Pas encore de scores.');
-    }catch(e){ alert('Classement indisponible hors ligne.'); }
+      const lines=(lb?.entrees||lb?.entries||[]).map((e,i)=> `${i+1}. ${e.pseudo||e.name||'—'} — ${e.score} ${lb.unite||'étoiles'}`).join('\n');
+      alert('Classement — ' + (lb?.titre||'Ciels révélés') + '\n' + (lines||'Pas encore de scores. Sois le premier !'));
+    }catch{ toast('Classement indisponible — réessaie connecté.'); }
   });
 }
 
 function openHerbier(){
-  const grid=$('herbierGrid');
-  grid.innerHTML='';
+  const grid=$('herbierGrid'); grid.innerHTML='';
   NIGHTS.forEach((n,i)=>{
     const unlocked=SAVE.unlocked.includes(n.id);
-    const d=document.createElement('div');
-    d.className='tile'+(unlocked?' unlocked':'');
+    const d=document.createElement('div'); d.className='tile'+(unlocked?' unlocked':'');
     d.innerHTML=`
       <div class="thumb">
         <canvas width="180" height="86" data-id="${n.id}" style="width:100%;height:100%"></canvas>
@@ -941,134 +759,80 @@ function openHerbier(){
       <div class="tag">Nuit ${i+1}</div>
       <h4>${n.name}</h4>
       <p>${unlocked? n.lore : 'Balaie la nuit '+(i+1)+' pour la réveiller.'}</p>
-      ${unlocked? '': `<button class="btn small" data-go="${i+1}" style="margin-top:8px">Jouer cette nuit</button>`}
+      ${!unlocked? `<button class="btn small" data-go="${i+1}" style="margin-top:8px">Jouer cette nuit</button>` : `<button class="btn small ghost" data-go="${i+1}" style="margin-top:8px">Rejouer</button>`}
     `;
     grid.appendChild(d);
   });
-  // draw mini canvases
   grid.querySelectorAll('canvas[data-id]').forEach(cv=>{
-    const id=cv.getAttribute('data-id');
-    const def=NIGHTS.find(x=>x.id===id);
-    const gg=cv.getContext('2d');
-    const Wc=180,Hc=86;
-    gg.clearRect(0,0,Wc,Hc);
-    const unlocked=SAVE.unlocked.includes(id);
-    gg.strokeStyle= unlocked?'rgba(245,215,110,0.95)':'rgba(245,215,110,0.18)';
-    gg.lineWidth= unlocked?1.6:1.1; gg.setLineDash(unlocked?[]:[4,5]);
-    for(const [a,b] of def.edges){
-      const pa={x: 14+ def.pts[a][0]*152, y: 8+ def.pts[a][1]*66};
-      const pb={x: 14+ def.pts[b][0]*152, y: 8+ def.pts[b][1]*66};
-      gg.beginPath(); gg.moveTo(pa.x,pa.y); gg.lineTo(pb.x,pb.y); gg.stroke();
-    }
+    const id=cv.getAttribute('data-id'); const def=NIGHTS.find(x=>x.id===id); const gg=cv.getContext('2d');
+    gg.clearRect(0,0,180,86); const unlocked=SAVE.unlocked.includes(id);
+    gg.strokeStyle= unlocked?'rgba(245,215,110,0.95)':'rgba(245,215,110,0.18)'; gg.lineWidth= unlocked?1.6:1.1; gg.setLineDash(unlocked?[]:[4,5]);
+    for(const [a,b] of def.edges){ const pa={x: 14+ def.pts[a][0]*152, y: 8+ def.pts[a][1]*66}; const pb={x: 14+ def.pts[b][0]*152, y: 8+ def.pts[b][1]*66}; gg.beginPath(); gg.moveTo(pa.x,pa.y); gg.lineTo(pb.x,pb.y); gg.stroke(); }
     gg.setLineDash([]);
-    for(const p of def.pts){
-      const x=14+p[0]*152, y=8+p[1]*66;
-      gg.fillStyle= unlocked? '#ffec9a':'#2a3a5a';
-      gg.shadowColor= unlocked?'#f5d76e':'transparent'; gg.shadowBlur= unlocked?8:0;
-      gg.beginPath(); gg.arc(x,y, unlocked?2.7:1.8,0,Math.PI*2); gg.fill();
-    }
-    gg.shadowBlur=0;
+    for(const p of def.pts){ const x=14+p[0]*152, y=8+p[1]*66; gg.fillStyle= unlocked? '#ffec9a':'#2a3a5a'; gg.shadowColor= unlocked?'#f5d76e':'transparent'; gg.shadowBlur= unlocked?8:0; gg.beginPath(); gg.arc(x,y, unlocked?2.7:1.8,0,Math.PI*2); gg.fill(); } gg.shadowBlur=0;
   });
   grid.querySelectorAll('[data-go]').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      level= parseInt(b.getAttribute('data-go'),10);
-      buildLevel(level); closeHerbier();
-    });
+    b.addEventListener('click', ()=>{ level= parseInt(b.getAttribute('data-go'),10); buildLevel(level); closeHerbier(); toast(`Nuit ${level} — ${NIGHTS[level-1].name}`); });
   });
-  $('herbier').classList.add('open');
-  $('herbier').setAttribute('aria-hidden','false');
-  $('lbInfo').textContent = hasClassement ? 'Classement actif — ton score est envoyé à chaque ciel révélé.' : 'Classement non demandé — jeu en mémoire locale.';
+  $('herbier').classList.add('open'); $('herbier').setAttribute('aria-hidden','false'); paused=true;
+  refreshCapUI();
 }
-function closeHerbier(){ $('herbier').classList.remove('open'); $('herbier').setAttribute('aria-hidden','true'); }
+function closeHerbier(){ $('herbier').classList.remove('open'); $('herbier').setAttribute('aria-hidden','true'); paused=false; lastT=performance.now(); }
+function toggleHerbier(){ if($('herbier').classList.contains('open')) closeHerbier(); else openHerbier(); }
 
 // --- Controls -----------------------------------------------------------
-$('btnHerbier').addEventListener('click', openHerbier);
+$('btnHerbier').addEventListener('click', toggleHerbier);
+$('btnHelp').addEventListener('click', showHelp);
 $('btnCloseHerbier').addEventListener('click', closeHerbier);
 $('herbier').addEventListener('click', e=>{ if(e.target===$('herbier')) closeHerbier(); });
 $('btnMute').addEventListener('click', toggleMute);
-function toggleMute(){ muted=!muted; $('btnMute').textContent= muted?'🔇':'🔊'; if(!muted) ensureAC(); }
+function toggleMute(){ muted=!muted; $('btnMute').textContent= muted?'🔇':'🔊'; try{ localStorage.setItem('stardust-mute', muted?'1':'0'); }catch{} if(!muted) ensureAC(); toast(muted?'Son coupé':'Son activé'); }
 $('btnReset').addEventListener('click', resetNight);
-function resetNight(){ // keep score but reset particles/targets
-  // penalty small
-  score = Math.max(0, score-18);
-  buildLevel(level);
-}
+function resetNight(){ score = Math.max(0, score-18); SAVE.bestScore=Math.max(SAVE.bestScore||0, score); saveSave(SAVE); buildLevel(level); toast('Nuit recommencée'); }
 $('btnExportSave').addEventListener('click', async ()=>{
-  const s=JSON.stringify(SAVE,null,2);
-  try{ await navigator.clipboard.writeText(s); alert('Sauvegarde copiée.'); }catch{ prompt('Copie cette sauvegarde :', s); }
+  const s=JSON.stringify(SAVE,null,2); try{ await navigator.clipboard.writeText(s); toast('Sauvegarde copiée ✨'); }catch{ prompt('Copie cette sauvegarde :', s); }
 });
 $('btnClearSave').addEventListener('click', ()=>{
   if(!confirm('Effacer toute progression ?')) return;
-  SAVE=defaultSave(); saveSave(SAVE); score=0; level=1; buildLevel(1); closeHerbier(); updateHeader();
-});
-window.addEventListener('keydown', e=>{
-  if(e.key==='Escape' && $('herbier').classList.contains('open')) closeHerbier();
+  SAVE=defaultSave(); saveSave(SAVE); score=0; level=1; buildLevel(1); closeHerbier(); updateHeader(); toast('Progression effacée');
 });
 
 // --- DPI & resize -------------------------------------------------------
 function resize(){
-  const rect=$('canvasWrap').getBoundingClientRect();
-  // keep logical W/H = 900x600 but adjust backing store for DPR
   DPR=Math.min(2, window.devicePixelRatio||1);
-  // we keep canvas width/height attributes 900*DPR x 600*DPR via style scaling done in draw transform; simpler keep 900x600 and scale via transform
-  // Instead we set canvas to 900*DPR
-  c.width = 900*DPR; c.height=600*DPR;
-  c.style.width='100%'; c.style.height='100%';
-  // no need to recreate targets in pixel coords? They need recompute after resize (area depends on W,H which are logical 900,600 constant) so no change.
-  // But to keep crisp, draw uses DPR transform.
+  c.width = 900*DPR; c.height=600*DPR; c.style.width='100%'; c.style.height='100%';
 }
-window.addEventListener('resize', resize);
-resize();
+window.addEventListener('resize', resize); resize();
 
 // --- Main loop ----------------------------------------------------------
 function loop(ts){
   if(!lastT) lastT=ts;
   const dt=Math.min(0.033, (ts-lastT)/1000); lastT=ts;
-  update(dt);
+  if(!paused) update(dt);
   draw();
   rafId=requestAnimationFrame(loop);
 }
 
 // --- Init ---------------------------------------------------------------
 (function init(){
-  // apply SAVE
   level = Math.min(7, Math.max(1, SAVE.nuit||1));
   score = SAVE.bestScore||0;
-  // if has identite, show pseudo quickly
-  if(hasIdentite && atlas?.identite?.pseudo){
-    nightSub.textContent = `Bonsoir, ${atlas.identite.pseudo} — ${NIGHTS[level-1].subtitle}`;
-  }
+  if(caps.identite && atlas?.identite?.pseudo) nightSub.textContent = `Bonsoir, ${atlas.identite.pseudo} — ${NIGHTS[level-1].subtitle}`;
   buildLevel(level);
-  // if coming with ?nuit= param for debug
   try{
-    const u=new URL(location.href);
-    const q=u.searchParams.get('nuit');
+    const u=new URL(location.href); const q=u.searchParams.get('nuit');
     if(q){ const n=parseInt(q,10); if(n>=1&&n<=7){ level=n; buildLevel(n); } }
+    if(u.searchParams.get('herbier')==='1') setTimeout(openHerbier, 320);
   }catch{}
-  // accessibility: focus canvas
   c.tabIndex=0;
   rafId=requestAnimationFrame(loop);
-  // save bestScore periodically
-  setInterval(()=>{
-    if(score !== (SAVE.bestScore||0)){
-      SAVE.bestScore=score; saveSave(SAVE);
-    }
-  }, 2200);
-  // also save on visibility hidden
-  document.addEventListener('visibilitychange', ()=>{
-    if(document.visibilityState==='hidden'){ SAVE.bestScore=Math.max(SAVE.bestScore||0,score); saveSave(SAVE); }
-  });
+  setInterval(()=>{ if(score !== (SAVE.bestScore||0)){ SAVE.bestScore=score; saveSave(SAVE); } }, 2100);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden'){ SAVE.bestScore=Math.max(SAVE.bestScore||0,score); saveSave(SAVE); } });
+  // si atlas arrive tard, recharger sauvegarde compte
+  setTimeout(()=>{ if(readAtlas()){ try{ const d=atlas.charger(); if(d && d.unlocked && d.unlocked.length>SAVE.unlocked.length){ SAVE={...SAVE,...d}; level=Math.min(7,Math.max(1,SAVE.nuit||1)); score=SAVE.bestScore||score; buildLevel(level); refreshCapUI(); toast('Progression du compte chargée ✨'); } }catch{} } }, 900);
 })();
-
-// saveInfo update
-try{
-  if(hasProgression) saveInfo.textContent='progression · compte Atlas';
-  else saveInfo.textContent='mémoire locale';
-}catch{}
-
-// expose for debug
+try{ if(caps.progression) saveInfo.textContent='progression · compte Atlas'; else saveInfo.textContent='mémoire locale'; }catch{}
 window.__stardust={ get SAVE(){return SAVE}, setLevel(n){level=n; buildLevel(n)}, NIGHTS };
-
 })();
 </script>
 </body>
