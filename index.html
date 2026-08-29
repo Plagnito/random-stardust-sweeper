@@ -44,7 +44,8 @@
   #canvasWrap{position:relative;aspect-ratio: 900/600;max-height: min(62vh, 640px);background:#060d1c}
   canvas{width:100%;height:100%;display:block;touch-action:none;cursor:none}
   @media(max-width:640px){canvas{cursor:auto} #canvasWrap{aspect-ratio: 4/3}}
-  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} canvas{filter:none !important} }
+  body.daltonien{ --gold:#8ec8ff; --gold2:#b7dcff; --line:#2a5a8a }
   #overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;pointer-events:none}
   .card{pointer-events:auto;background:linear-gradient(180deg,#0f2340f2,#0a1628f2);border:1px solid #24457a;border-radius:18px;padding:18px 16px;max-width:540px;width:100%;box-shadow:0 20px 50px #0008;backdrop-filter: blur(10px);text-align:center;animation:pop .36s cubic-bezier(.22,.8,.3,1)}
   @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:none}}
@@ -90,8 +91,9 @@
     <div class="prog" aria-label="progression constellation" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i><span id="progText">0%</span></div>
   </div>
   <div class="actions">
-    <button class="btn small" id="btnHerbier" aria-label="Ouvrir l'herbier (H)">Herbier <span id="herbierCount" style="opacity:.7">(0/7)</span></button>
+    <button class="btn small" id="btnHerbier" aria-label="Ouvrir l'herbier (H)">Herbier <span id="herbierCount" style="opacity:.7">(0/8)</span></button>
     <button class="btn small ghost" id="btnHelp" aria-label="Aide">?</button>
+    <button class="btn small ghost" id="btnDalton" aria-label="Mode daltonien" title="Mode accessible">◐</button>
     <button class="btn small ghost" id="btnMute" aria-label="Couper le son (M)">🔊</button>
     <button class="btn small ghost" id="btnReset" aria-label="Recommencer la nuit (R)">↺</button>
   </div>
@@ -255,6 +257,7 @@ const NIGHTS = [
   { id:'baleine', name:'La Baleine des Toits', subtitle:'Elle souffle des étincelles', lore:'Elle passe une fois par hiver. Les gouttières en gardent le sel.', pts:[[0.24,0.52],[0.36,0.34],[0.54,0.28],[0.70,0.34],[0.78,0.48],[0.70,0.64],[0.52,0.70],[0.34,0.62],[0.30,0.48]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[2,6]], obstacles:[{x:0.18,y:0.44,r:0.06},{x:0.82,y:0.60,r:0.07}] },
   { id:'phare', name:'Le Phare Intérieur', subtitle:'Une verticale qui cherche la mer', lore:'Il n’éclaire rien dehors. Il apprend aux chambres à ne pas avoir peur.', pts:[[0.50,0.22],[0.50,0.38],[0.58,0.48],[0.56,0.66],[0.44,0.66],[0.42,0.48]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,1],[1,4]], obstacles:[{x:0.30,y:0.58,r:0.07},{x:0.70,y:0.58,r:0.07}] },
   { id:'couronne', name:'La Couronne d’Hiver', subtitle:'Huit pierres pour tenir le froid', lore:'La dernière nuit. Quand elle s’allume, les toits cessent de grincer.', pts:[[0.50,0.24],[0.64,0.30],[0.72,0.44],[0.68,0.60],[0.54,0.70],[0.36,0.66],[0.26,0.52],[0.32,0.34]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[1,5],[2,6]], obstacles:[{x:0.50,y:0.48,r:0.05},{x:0.18,y:0.72,r:0.05},{x:0.82,y:0.30,r:0.05}] },
+  { id:'echappee', name:"L'Échappée", subtitle:'Celle qui ne brille que si les sept autres veillent', lore:'Elle traverse le ciel en un trait — l’adieu de la poussière. Les balayeurs disent qu’elle porte la prochaine saison.', pts:[[0.18,0.28],[0.36,0.38],[0.52,0.32],[0.68,0.44],[0.82,0.30],[0.74,0.62],[0.42,0.70]], edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[1,5],[2,6]], obstacles:[{x:0.42,y:0.52,r:0.06},{x:0.66,y:0.30,r:0.05},{x:0.78,y:0.66,r:0.05}] },
 ];
 function lerp(a,b,t){ return a+(b-a)*t; }
 function segTargets(pts, edges, step=0.038){
@@ -280,7 +283,7 @@ function area(){ return { x: 44, y: 132, w: W-88, h: 420, r:18 }; }
 function normToCanvas(nx,ny){ const a=area(); return { x: a.x + nx*a.w, y: a.y + ny*a.h }; }
 
 // --- State --------------------------------------------------------------
-let level = Math.min(7, Math.max(1, SAVE.nuit||1));
+let level = Math.min(8, Math.max(1, SAVE.nuit||1));
 let particles=[], targets=[], obstacles=[], bursts=[], shootingStars=[];
 let wind={x:0,y:0, t:0, next: 6+Math.random()*5, dur:0};
 let broom={x:W/2,y:H/2, vx:0,vy:0, px:W/2,py:H/2, active:false};
@@ -315,9 +318,8 @@ function updateHeader(){
   const def=NIGHTS[level-1];
   nightTitle.textContent = `Nuit ${level} — ${def.name}`;
   nightSub.textContent = def.subtitle;
-  herbierCount.textContent = `(${SAVE.unlocked.length}/7)`;
+  herbierCount.textContent = `(${SAVE.unlocked.length}/${NIGHTS.length})`;
   scoreEl.textContent = String(score);
-  progBar.parentElement.setAttribute('aria-valuenow', String(Math.round((targets.filter(t=>t.filled).length/targets.length||0)*100)));
 }
 
 // --- Input --------------------------------------------------------------
@@ -371,7 +373,7 @@ window.addEventListener('keydown', e=>{
   if(k==='h'){ toggleHerbier(); }
   if(k==='?' || (k==='/' && e.shiftKey)){ showHelp(); }
   if(k===' '){ e.preventDefault(); doBlow(); }
-  if(k>='1' && k<='7'){ const n=parseInt(k,10); level=n; buildLevel(n); toast(`Nuit ${n} — ${NIGHTS[n-1].name}`); }
+  if(k>='1' && k<='8'){ const n=parseInt(k,10); if(n<=NIGHTS.length){ level=n; buildLevel(n); toast(`Nuit ${n} — ${NIGHTS[n-1].name}`);} }
   if(k==='escape' && $('herbier').classList.contains('open')) closeHerbier();
 });
 window.addEventListener('keyup', e=>{ keyState[e.key.toLowerCase()]=false; if(!Object.values(keyState).some(v=>v)) { if(!pointerDown) broom.active=false; } });
@@ -429,7 +431,8 @@ function update(dt){
     const sp = 0.06 + Math.random()*0.07;
     wind.x = Math.cos(ang)*sp; wind.y = Math.sin(ang)*sp*0.6;
     sfxWind(); windChip.style.opacity='1'; windChip.textContent = wind.x>0 ? '💨 rafale →' : '💨 ← rafale';
-    if(Math.random()<0.35) spawnShootingStar();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(Math.random()<0.35 && !reduce) spawnShootingStar();
   }
   // shooting stars update
   for(let i=shootingStars.length-1;i>=0;i--){
@@ -514,10 +517,12 @@ function onWin(){
   const def=NIGHTS[level-1];
   const already = SAVE.unlocked.includes(def.id);
   if(!already) SAVE.unlocked.push(def.id);
-  // nuit max = max atteint
+  // nuit max = max atteint — 8e secrète ne s'ouvre qu'après 7
   const maxN = Math.max(...SAVE.unlocked.map(id=> NIGHTS.findIndex(n=>n.id===id)+1), level);
-  SAVE.nuit = Math.min(7, Math.max(SAVE.nuit||1, isFinite(maxN)? maxN : level, level<7? level+1:7));
-  if(level===7) SAVE.nuit=7;
+  const isSecret = def.id==='echappee';
+  const canProgress = level < NIGHTS.length && (!isSecret || SAVE.unlocked.length>=7);
+  SAVE.nuit = Math.min(NIGHTS.length, Math.max(SAVE.nuit||1, isFinite(maxN)? maxN : level, canProgress? level+1:level));
+  if(level===NIGHTS.length) SAVE.nuit=NIGHTS.length;
   SAVE.bestScore = Math.max(SAVE.bestScore||0, score + 500);
   score = SAVE.bestScore;
   saveSave(SAVE);
@@ -686,7 +691,7 @@ function showHelp(){
       <b>Balayer :</b> souris/doigt ou <kbd>WASD</kbd> + <kbd>Flèches</kbd>. La poussière est poussée par le balai ; ralentis près des cibles pour qu’elle s’y fixe.<br>
       <b>Souffle :</b> <kbd>Espace</kbd> expulse la poussière autour du balai — utile coincée derrière les cheminées.<br>
       <b>Vent :</b> des rafales poussent tout. Anticipe, mets-toi à l’abri des cheminées.<br>
-      <b>Herbier :</b> <kbd>H</kbd> voir les 7 constellations. <kbd>1-7</kbd> sauter de nuit. <kbd>R</kbd> recommencer.<br>
+      <b>Herbier :</b> <kbd>H</kbd> voir les 8 constellations (7 + 1 secrète). <kbd>1-8</kbd> sauter de nuit. <kbd>R</kbd> recommencer. <kbd>◐</kbd> mode accessible.<br>
       <b>Score :</b> 14 pts par poussière fixée + 500 par ciel révélé. Classement en <i>desc</i> (plus haut gagne).
     </div>
     <div class="row">
@@ -699,9 +704,11 @@ function showHelp(){
   $('btnHerbFromHelp')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
 }
 function showWin(def, already){
-  const isLast = level===7;
+  const isLast = level===NIGHTS.length;
+  const isSecret = def.id==='echappee';
   const next = isLast? null : NIGHTS[level];
   const totalUnlocked=SAVE.unlocked.length;
+  const hintNext = next ? (next.id==='echappee' && totalUnlocked<7 ? 'Nuit secrète — révèle les 7 d’abord' : 'Nuit suivante — '+ next.name) : '';
   const html = `<div class="card" role="dialog" aria-label="Constellation révélée">
     <div class="badge">✦ constellation révélée</div>
     <h2 style="color:var(--gold2)">${def.name}</h2>
@@ -710,13 +717,13 @@ function showWin(def, already){
     <div style="margin:14px auto 0; width:100%; height:92px; border-radius:12px; background:radial-gradient(600px 200px at 50% 0%,#1a2a5a,#0a1628); border:1px solid #1e3a68; display:grid;place-items:center;overflow:hidden">
       <canvas id="mini" width="360" height="92" style="width:100%;height:100%"></canvas>
     </div>
-    <div style="margin-top:10px;font-size:12px;color:var(--muted)">${already? 'Déjà à l’herbier — poussière bonus ajoutée.':'Ajoutée à l’herbier.'} · Score <b style="color:var(--gold2)">${score}</b> · ${totalUnlocked}/7 constellations</div>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted)">${already? 'Déjà à l’herbier — poussière bonus ajoutée.':'Ajoutée à l’herbier.'} · Score <b style="color:var(--gold2)">${score}</b> · ${totalUnlocked}/${NIGHTS.length} constellations${isSecret?' · secrète ✨':''}</div>
     <div class="row">
-      ${isLast ? `<button class="btn primary" id="btnRevoir">Herbier</button><button class="btn" id="btnRejouer">Rejouer la nuit 7</button>` : `<button class="btn primary" id="btnNext">${SAVE.unlocked.includes(next?.id) ? 'Nuit suivante' : 'Nuit suivante — '+ next.name}</button><button class="btn" id="btnHerb2">Herbier</button>`}
+      ${isLast ? `<button class="btn primary" id="btnRevoir">Herbier</button><button class="btn" id="btnRejouer">Rejouer la nuit ${NIGHTS.length}</button>` : `<button class="btn primary" id="btnNext" ${next && next.id==='echappee' && totalUnlocked<7 ? 'disabled title="Révèle les 7 autres d’abord"' : ''}>${SAVE.unlocked.includes(next?.id) ? 'Nuit suivante' : hintNext}</button><button class="btn" id="btnHerb2">Herbier</button>`}
       ${caps.classement? `<button class="btn small" id="btnLB">Classement</button>`:''}
       <button class="btn small ghost" id="btnShare">Partager</button>
     </div>
-    ${isLast && totalUnlocked===7 ? `<p style="margin-top:12px;color:var(--ok);font-weight:700">🌌 Ciel complet — les 7 toits chantent enfin ensemble.</p>`:''}
+    ${isLast && totalUnlocked===NIGHTS.length ? `<p style="margin-top:12px;color:var(--ok);font-weight:700">🌌 Ciel complet — les 8 toits chantent enfin ensemble.</p>`: (totalUnlocked===7 && def.id!=='echappee' ? `<p style="margin-top:10px;color:var(--gold2);font-size:12px">✨ Une 8e constellation s’est ouverte dans l’herbier…</p>`:'')}
   </div>`;
   show(html);
   requestAnimationFrame(()=>{
@@ -728,12 +735,12 @@ function showWin(def, already){
     mg.strokeStyle='#ffec9a'; mg.lineWidth=1.6; mg.globalAlpha=0.95; mg.shadowColor='#f5d76e'; mg.shadowBlur=6;
     for(const [a,b] of def.edges){ const pa={x: 60+ def.pts[a][0]*240, y: 12+ def.pts[a][1]*68}; const pb={x: 60+ def.pts[b][0]*240, y: 12+ def.pts[b][1]*68}; mg.beginPath(); mg.moveTo(pa.x,pa.y); mg.lineTo(pb.x,pb.y); mg.stroke(); }
   });
-  $('btnNext')?.addEventListener('click', ()=>{ level = Math.min(7, level+1); saveSave(SAVE); buildLevel(level); });
+  $('btnNext')?.addEventListener('click', ()=>{ level = Math.min(NIGHTS.length, level+1); saveSave(SAVE); buildLevel(level); });
   $('btnHerb2')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
   $('btnRevoir')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
-  $('btnRejouer')?.addEventListener('click', ()=>{ buildLevel(7); });
+  $('btnRejouer')?.addEventListener('click', ()=>{ buildLevel(NIGHTS.length); });
   $('btnShare')?.addEventListener('click', async ()=>{
-    const txt=`J’ai révélé ${totalUnlocked}/7 constellations dans Le Balayeur d’Étoiles ✨ — score ${score}`;
+    const txt=`J’ai révélé ${totalUnlocked}/${NIGHTS.length} constellations dans Le Balayeur d’Étoiles ✨ — score ${score}`;
     try{ if(navigator.share) await navigator.share({title:document.title, text:txt, url:location.href}); else await navigator.clipboard.writeText(txt+' '+location.href); toast('Lien copié ✨'); }catch{ try{ await navigator.clipboard.writeText(txt); toast('Texte copié'); }catch{ toast(txt); } }
   });
   $('btnLB')?.addEventListener('click', async ()=>{
@@ -750,17 +757,31 @@ function openHerbier(){
   const grid=$('herbierGrid'); grid.innerHTML='';
   NIGHTS.forEach((n,i)=>{
     const unlocked=SAVE.unlocked.includes(n.id);
-    const d=document.createElement('div'); d.className='tile'+(unlocked?' unlocked':'');
-    d.innerHTML=`
-      <div class="thumb">
-        <canvas width="180" height="86" data-id="${n.id}" style="width:100%;height:100%"></canvas>
-        ${unlocked? '<span style="position:absolute;right:8px;top:8px;background:#f5d76e;color:#1a1400;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">révélée</span>': '<span style="position:absolute;right:8px;top:8px;background:#0a1628;border:1px solid #1e3a68;color:#8aa0c8;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px">endormie</span>'}
-      </div>
-      <div class="tag">Nuit ${i+1}</div>
-      <h4>${n.name}</h4>
-      <p>${unlocked? n.lore : 'Balaie la nuit '+(i+1)+' pour la réveiller.'}</p>
-      ${!unlocked? `<button class="btn small" data-go="${i+1}" style="margin-top:8px">Jouer cette nuit</button>` : `<button class="btn small ghost" data-go="${i+1}" style="margin-top:8px">Rejouer</button>`}
-    `;
+    const secretLocked = n.id==='echappee' && !unlocked && SAVE.unlocked.length<7;
+    const d=document.createElement('div'); d.className='tile'+(unlocked?' unlocked':'')+(secretLocked?' secret':'');
+    if(secretLocked){
+      d.innerHTML=`
+        <div class="thumb" style="filter:blur(1px) brightness(.6)">
+          <canvas width="180" height="86" data-id="${n.id}" style="width:100%;height:100%;opacity:.45"></canvas>
+          <span style="position:absolute;right:8px;top:8px;background:#0a1628;border:1px solid #1e3a68;color:#8aa0c8;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px">???</span>
+          <span style="position:absolute;inset:0;display:grid;place-items:center;font-size:22px">🔒</span>
+        </div>
+        <div class="tag">Nuit ${i+1} · secrète</div>
+        <h4>???</h4>
+        <p>Révèle les 7 constellations pour que le vent l’emmène jusqu’à toi.</p>
+      `;
+    } else {
+      d.innerHTML=`
+        <div class="thumb">
+          <canvas width="180" height="86" data-id="${n.id}" style="width:100%;height:100%"></canvas>
+          ${unlocked? '<span style="position:absolute;right:8px;top:8px;background:#f5d76e;color:#1a1400;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">révélée</span>': '<span style="position:absolute;right:8px;top:8px;background:#0a1628;border:1px solid #1e3a68;color:#8aa0c8;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px">endormie</span>'}
+        </div>
+        <div class="tag">Nuit ${i+1}${n.id==='echappee'?' · secrète ✨':''}</div>
+        <h4>${n.name}</h4>
+        <p>${unlocked? n.lore : 'Balaie la nuit '+(i+1)+' pour la réveiller.'}</p>
+        ${!unlocked? `<button class="btn small" data-go="${i+1}" style="margin-top:8px">Jouer cette nuit</button>` : `<button class="btn small ghost" data-go="${i+1}" style="margin-top:8px">Rejouer</button>`}
+      `;
+    }
     grid.appendChild(d);
   });
   grid.querySelectorAll('canvas[data-id]').forEach(cv=>{
@@ -787,6 +808,10 @@ $('btnCloseHerbier').addEventListener('click', closeHerbier);
 $('herbier').addEventListener('click', e=>{ if(e.target===$('herbier')) closeHerbier(); });
 $('btnMute').addEventListener('click', toggleMute);
 function toggleMute(){ muted=!muted; $('btnMute').textContent= muted?'🔇':'🔊'; try{ localStorage.setItem('stardust-mute', muted?'1':'0'); }catch{} if(!muted) ensureAC(); toast(muted?'Son coupé':'Son activé'); }
+$('btnDalton').addEventListener('click', toggleDalton);
+let dalton=false; try{ dalton=localStorage.getItem('stardust-dalton')==='1'; if(dalton) document.body.classList.add('daltonien'); }catch{}
+function toggleDalton(){ dalton=!dalton; document.body.classList.toggle('daltonien', dalton); try{ localStorage.setItem('stardust-dalton', dalton?'1':'0'); }catch{} toast(dalton?'Mode accessible activé':'Mode accessible désactivé'); }
+if(dalton) $('btnDalton').style.borderColor='#8ec8ff';
 $('btnReset').addEventListener('click', resetNight);
 function resetNight(){ score = Math.max(0, score-18); SAVE.bestScore=Math.max(SAVE.bestScore||0, score); saveSave(SAVE); buildLevel(level); toast('Nuit recommencée'); }
 $('btnExportSave').addEventListener('click', async ()=>{
