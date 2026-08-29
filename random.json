@@ -1,0 +1,9 @@
+{
+  "titre": "Le Balayeur d'Étoiles",
+  "description": "Chaque nuit, la poussière d'étoiles retombe sur les toits. Balaie-la, révèle les constellations oubliées et rends le ciel à la ville endormie.",
+  "emoji": "✨",
+  "capacites": {
+    "progression": true,
+    "classement": { "sens": "desc", "unite": "étoiles", "titre": "Ciels révélés" }
+  }
+}
